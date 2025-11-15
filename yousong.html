@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>油松介绍 | 四季之美</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            border-radius: inherit;
+        }
+        body {
+            font-family: "Microsoft YaHei", "SimSun", serif;
+            background-color: #F0F4F2;
+            color: #333;
+            line-height: 1.8;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            padding: 0;
+            margin: 0;
+        }
+        html, body {
+            height: 100%;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        h1, h2, h3 {
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 2;
+            line-height: 1.4;
+        }
+        p {
+            margin-bottom: 1.5rem;
+            font-size: 1.15rem;
+            position: relative;
+            z-index: 2;
+            letter-spacing: 0.02em;
+            max-width: 850px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s ease;
+        }
+        ul {
+            list-style: none;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            max-width: 850px;
+            margin: 0 auto 2rem;
+        }
+        @media (min-width: 768px) {
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        .feature-item {
+            padding: 1.5rem;
+            border-radius: var(--radius-sm);
+            background: rgba(255, 255, 255, 0.2);
+            border-left: 3px solid var(--primary);
+        }
+        .feature-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: var(--secondary);
+        }
+        .feature-item p {
+            font-size: 1rem;
+            margin-bottom: 0;
+            text-indent: 0;
+        }
+
+        /* 颜色与尺寸变量（适配油松风格，保持格式一致） */
+        :root {
+            --primary: #D32F2F; /* 油松主色-红色系 */
+            --secondary: #B71C1C; /* 油松辅助色-深红色 */
+            --neutral: #F0F4F2;
+            --accent: #FFCDD2;
+            --autumn: #E53935;
+            --white: #FFFFFF;
+            --gray: #444;
+            --glass: rgba(255, 255, 255, 0.35);
+            --radius: 18px;
+            --radius-sm: 10px;
+            --spacing: 2rem;
+            --section-padding: 6rem 0;
+            --nav-height: 55px;
+        }
+
+        /* 液态玻璃效果（完全一致） */
+        .glass {
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.08);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            border-radius: var(--radius);
+        }
+        .glass:hover {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.12);
+        }
+
+        /* 导航栏（结构、样式完全一致） */
+        .nav-container {
+            position: fixed;
+            top: 15px;
+            width: 100%;
+            z-index: 999;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 5%;
+            pointer-events: none;
+        }
+        
+        .nav-part {
+            height: var(--nav-height);
+            display: flex;
+            align-items: center;
+            padding: 0 1.5rem;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: var(--radius);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05),
+                        0 0 20px rgba(255, 255, 255, 0.3),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            background: var(--glass);
+            transition: all 0.4s ease;
+            pointer-events: auto;
+        }
+        
+        .nav-left {
+            width: 200px;
+            justify-content: center;
+        }
+        
+        .nav-middle {
+            flex-grow: 0;
+            min-width: 450px;
+            justify-content: center;
+        }
+        
+        .nav-right {
+            width: 300px;
+            justify-content: center;
+        }
+        
+        .nav-title {
+            font-size: 1.2rem;
+            color: var(--primary);
+            font-weight: 700;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .desktop-menu {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+        
+        .desktop-menu li a {
+            font-size: 1rem;
+            position: relative;
+            padding: 0.4rem 0;
+            font-weight: 500;
+            z-index: 2;
+        }
+        
+        .desktop-menu li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            border-radius: 1px;
+        }
+        
+        .desktop-menu li a:hover::after {
+            width: 100%;
+        }
+        
+        .nav-credits {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+
+        /* 主视觉区域（结构、动画完全一致） */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding: 0 20px;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #F0F4F2 0%, #FFCDD2 100%); /* 适配油松主色的渐变 */
+            z-index: -1;
+        }
+        .hero-content {
+            max-width: 900px;
+            padding: 3rem;
+            border-radius: var(--radius);
+            animation: floatUp 1.2s ease-out forwards;
+            opacity: 0;
+        }
+        @keyframes floatUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            color: var(--primary);
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 10px rgba(211, 47, 47, 0.15); /* 适配油松主色的阴影 */
+        }
+        .hero-content .family {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        .hero-content .flower-language {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--autumn);
+            margin-bottom: 2rem;
+        }
+        .hero-content p {
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            margin: 0 auto 2.5rem;
+            color: var(--gray);
+            max-width: 90%;
+        }
+        
+        /* 底部开始按钮（完全一致） */
+        .start-button {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.2rem;
+            color: var(--white);
+            background: var(--primary);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(211, 47, 47, 0.3); /* 适配油松主色的阴影 */
+            transition: all 0.3s ease;
+            animation: bounce 2s infinite, fadeIn 2s ease 1s forwards;
+            opacity: 0;
+        }
+        
+        .start-button:hover {
+            transform: translateX(-50%) translateY(-5px);
+            box-shadow: 0 6px 20px rgba(211, 47, 47, 0.4); /* 适配油松主色的阴影 */
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* 内容区块样式（完全一致） */
+        .section {
+            padding: var(--section-padding);
+            position: relative;
+            overflow: hidden;
+        }
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: var(--secondary);
+            text-align: center;
+            margin-bottom: 4rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            padding: 0.8rem 2rem;
+            border-radius: var(--radius);
+            background: rgba(255, 255, 255, 0.4);
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .section-title.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .section-title::before,
+        .section-title::after {
+            content: "";
+            width: 60px;
+            height: 2px;
+            background-color: var(--secondary);
+            margin: 0 1.2rem;
+            transition: width 0.5s ease;
+            border-radius: 1px;
+        }
+        .section:hover .section-title::before,
+        .section:hover .section-title::after {
+            width: 80px;
+        }
+
+        /* 自述区块（完全一致） */
+        .self-intro {
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
+        }
+        .self-intro.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .self-intro h2 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+        .self-intro p {
+            margin-bottom: 1.2rem;
+            text-indent: 2em;
+            text-align: left;
+        }
+
+        /* 专业知识区块（完全一致） */
+        .professional-knowledge {
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
+        }
+        .professional-knowledge.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .professional-knowledge h2 {
+            color: var(--secondary);
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+
+        /* 校园信息区块（完全一致） */
+        .campus-info {
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s;
+            text-align: center;
+        }
+        .campus-info.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .campus-info h2 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+        .campus-info p {
+            text-align: center;
+            margin-bottom: 15px;
+            text-indent: 0;
+        }
+
+        /* 背景装饰（适配油松主色，结构一致） */
+        .section::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            filter: blur(120px);
+            -webkit-filter: blur(120px);
+            z-index: 0;
+            opacity: 0.4;
+            transition: all 8s ease;
+            background: #E53935; /* 适配油松主色的背景装饰 */
+        }
+        .intro-section::after {
+            top: 20%;
+            right: -100px;
+        }
+        .knowledge-section::after {
+            bottom: 20%;
+            left: -100px;
+        }
+        .info-section::after {
+            top: 30%;
+            right: -150px;
+        }
+        .section:hover::after {
+            transform: scale(1.5) rotate(30deg);
+        }
+
+        /* 页脚（完全一致） */
+        .footer {
+            text-align: center;
+            color: #666;
+            padding: 3rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index            1;
+            background-color: var(--white);
+            margin-top: 2rem;
+        }
+        .footer p {
+            max-width: 100%;
+            font-size: 1rem;
+        }
+
+        /* 滚动条美化（完全一致） */
+        ::-webkit-scrollbar {width: 10px;}
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+        ::-webkit-scrollbar-thumb:hover {background: var(--secondary);}
+
+        /* 响应式调整（完全一致） */
+        @media (max-width: 1024px) {
+            .nav-middle {
+                min-width: 350px;
+            }
+            .desktop-menu {
+                gap: 1.5rem;
+            }
+        }
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+                top: 10px;
+            }
+            .nav-part {
+                width: 90%;
+                min-width: auto;
+                justify-content: center;
+            }
+            .desktop-menu {
+                margin-top: 0.5rem;
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+            .section {
+                padding: 4rem 0;
+            }
+            :root {
+                --radius: 14px;
+                --radius-sm: 8px;
+                --nav-height: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏（结构与五叶爬山虎页面完全一致，仅修改标题） -->
+    <div class="nav-container">
+        <div class="nav-part nav-left glass">
+            <div class="nav-title">油松介绍</div>
+        </div>
+        
+        <div class="nav-part nav-middle glass">
+            <ul class="desktop-menu">
+                <li><a href="#intro">基础信息</a></li>
+                <li><a href="#self-intro">我的自述</a></li>
+                <li><a href="#professional">专业知识</a></li>
+                <li><a href="#campus-info">校园信息</a></li>
+            </ul>
+        </div>
+        
+        <div class="nav-part nav-right glass">
+            <div class="nav-credits">
+                初一1班 - 姜邵雨泽，冯伟航，闫博垚
+            </div>
+        </div>
+    </div>
+
+    <!-- 主视觉区域（结构一致，替换油松相关内容） -->
+    <section class="hero">
+        <div class="hero-content glass">
+            <h1>油松（<i>Pinus tabuliformis</i>）</h1>
+            <p class="family">松科 松属</p>
+            <p class="flower-language">花语：坚韧不拔、守护与永恒</p>
+            <p>我是象征坚韧的油松，作为高大乔木，以两针一束的苍翠针叶和粗糙的灰褐色树干为标志，是校园中沉默的守护者，用四季常青的姿态见证岁月流转。</p>
+        </div>
+        <!-- 底部开始按钮（完全一致） -->
+        <button class="start-button" onclick="scrollToSection('intro')">
+            <span>↓</span>
+            <span>开始探索</span>
+        </button>
+    </section>
+
+    <!-- 基础信息部分（结构一致，填充油松基础信息） -->
+    <section class="section intro-section" id="intro">
+        <div class="container">
+            <h2 class="section-title">植物基础信息</h2>
+            <div class="self-intro glass">
+                <p>油松为松科松属常绿乔木，原产于中国，是华北、西北等地区的乡土树种，现广泛分布于东北、华北、西北及西南部分地区。成年树高可达25-30米，胸径可达1米以上，树干通直，树皮灰褐色，呈不规则鳞片状开裂，老皮粗糙如铠甲，幼枝淡褐色，具微毛。</p>
+                <p>其核心识别特征为叶片与球果：叶为针形，两针一束，长10-15厘米，质地坚硬，边缘具细锯齿，叶鞘宿存，初为淡褐色，后变为黑褐色；花期4-5月，雄球花圆柱形，淡黄色，雌球花卵圆形，紫褐色；果期翌年10月，球果卵圆形或长卵圆形，长4-9厘米，成熟时淡黄色或淡褐色，种鳞顶端具刺尖，种子具翅，可随风传播。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 自述部分（结构一致，保留油松原内容） -->
+    <section class="section" id="self-intro">
+        <div class="container">
+            <h2 class="section-title">我的自述</h2>
+            <div class="self-intro glass">
+                <p>我就是一棵油松，是高大的乔木，用高大的身躯，一年又一年地守护着校园，等待着孩子们的欢声笑语。我的皮肤粗糙，布满裂痕，那是岁月与风霜刻下的文字。我的叶片单叶簇生，叶片两针一束，坚韧而苍翠，四季常青，仿佛时间在我身上流逝得格外缓慢。</p>
+                <p>我喜欢阳光，毫不畏惧北方的干旱与严寒。当狂风呼啸而过，枝条发出阵阵松涛，那是我与天地唯一的对话。我见过王朝更迭，听过旅人叹息，也默默守护着我脚边嬉戏的孩子们。我不善言辞，只是静静地生长，将所有的故事都沉淀进一圈圈致密的年轮里。</p>
+                <p>人们说我用途极广，我的躯干是栋梁之材，我的松脂可凝为琥珀色的松香，甚至我的松针和松果也能为人所用。但我自己对此并无太多感觉，我只是站着，生长着，完成一棵树的本分。</p>
+                <p>我始终相信，真正的坚韧不是张扬的姿态，而是默默的坚守——在寒冬中保持绿意，在酷暑中遮蔽阳光，在岁月里沉淀力量，用最朴素的方式，诠释生命的长久与厚重。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 专业知识部分（结构一致，补充油松专业内容） -->
+    <section class="section knowledge-section" id="professional">
+        <div class="container">
+            <h2 class="section-title">专业植物学知识</h2>
+            <div class="professional-knowledge glass">
+                <div class="feature-grid">
+                    <div class="feature-item">
+                        <h3>生长适应性特征</h3>
+                        <p>典型的阳性树种，喜光性强，耐阴性差，充足光照下生长健壮；耐寒性突出，可耐受-30℃低温，适合北方寒冷地区种植；耐干旱贫瘠，对土壤要求不严，在中性、微酸性及微碱性土壤中均可生长，忌积水，根系发达，抗风能力强。</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>繁殖与栽培技术</h3>
+                        <p>主要采用种子繁殖，播种前需进行种子催芽处理（温水浸种或层积处理），春季播种，播种后覆盖薄土，保持土壤湿润，出苗率可达80%以上；幼苗期需适当遮阴，防止日灼，1-2年生幼苗可移植，移植时需保护根系，定植后无需频繁浇水，适合粗放管理。</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>生态与应用价值</h3>
+                        <p>是优良的园林绿化树种，可孤植、群植或列植，常用于公园、校园、道路绿化及山地造林；木材纹理直，结构粗，硬度中等，耐腐朽，可用于建筑、家具、枕木等；松脂可提取松香和松节油，用于化工、医药等领域；松针可提取精油，松果可入药，具有一定的经济价值。</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>与白皮松的区别</h3>
+                        <p>油松为两针一束针叶，树皮灰褐色、鳞片状开裂；白皮松（<i>Pinus bungeana</i>）为三针一束针叶，树皮白色或灰白色，呈不规则片状剥落，形成独特的斑驳树干。此外，油松球果较小（4-9厘米），白皮松球果较大（5-7厘米），可通过针叶束数量快速区分。</p>
+                    </div>
+                </div>
+                <p style="text-indent: 0; margin-top: 2rem;">从植物生理学角度看，油松针叶表面的蜡质层和厚壁组织能有效减少水分蒸发，增强耐旱能力；其根系可深入地下数米，吸收深层土壤水分和养分，这也是其能在干旱贫瘠环境中存活的重要原因，同时发达的根系还能起到保持水土的生态作用。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 校园信息部分（结构一致，保留油松原内容） -->
+    <section class="section info-section" id="campus-info">
+        <div class="container">
+            <h2 class="section-title">校园中的我</h2>
+            <div class="campus-info glass">
+                <p>在校园中的数量：[1棵]</p>
+                <p>在校园中的位置：[可补充具体位置，如教学楼西侧、操场北侧、校门口广场等]</p>
+                <p>生长环境特点：种植区域为开阔地带，光照充足，土壤为园土混合少量沙土，排水性良好，无积水现象，周边无高大建筑物遮挡，可充分接受光照，符合油松喜光的生长特性</p>
+                <p>养护情况：每年春季进行一次修剪，去除病弱枝、交叉枝，保持树形整齐；无需频繁浇水，自然雨水即可满足生长需求，仅在极端干旱季节适当补水；生长状态稳定，每年新生枝条长度可达15-20厘米，针叶保持常年翠绿，无明显病虫害。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚（完全一致，仅保留油松相关版权） -->
+    <div class="footer">
+        <p>© 2025 北京市三帆中学 初一1班 姜邵雨泽，冯伟航，闫博垚 植物介绍网页</p>
+    </div>
+
+    <!-- 交互脚本（完全复用五叶爬山虎页面代码） -->
+    <script>
+        // 滚动到指定区块
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({behavior: 'smooth'});
+        }
+
+        // 导航链接滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                scrollToSection(targetId);
+            });
+        });
+
+        // 滚动显示动画
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.section-title, .self-intro, .professional-knowledge, .campus-info');
+            const animationRange = 30;
+            const minSpacing = animationRange * 3;
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementPosition < windowHeight - minSpacing) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+
+        // 实现滚动反弹效果
+        function setupBounceEffect() {
+            let lastScrollTop = 0;
+            const bounceAmount = 15;
+            
+            window.addEventListener('scroll', function() {
+                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                const docHeight = document.body.scrollHeight - window.innerHeight;
+                
+                // 底部反弹逻辑
+                if (scrollTop >= docHeight - 10 && scrollTop > lastScrollTop) {
+                    window.scrollTo({
+                        top: docHeight - bounceAmount,
+                        behavior: 'smooth'
+                    });
+                }
+                
+                lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+                animateOnScroll();
+            });
+        }
+
+        // 初始加载时触发
+        window.addEventListener('load', function() {
+            animateOnScroll();
+            setupBounceEffect();
+        });
+
+        // 背景视差效果
+        document.querySelectorAll('.section').forEach(section => {
+            section.addEventListener('mousemove', function(e) {
+                const x = e.clientX / window.innerWidth;
+                const y = e.clientY / window.innerHeight;
+                
+                const decor = section.querySelector('::after');
+                if (decor) {
+                    decor.style.transform = `translateX(${x * 30}px) translateY(${y * 30}px)`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

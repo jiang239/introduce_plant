@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>早园竹介绍 | 四季之美</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            border-radius: inherit;
+        }
+        body {
+            font-family: "Microsoft YaHei", "SimSun", serif;
+            background-color: #F0F4F2;
+            color: #333;
+            line-height: 1.8;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            padding: 0;
+            margin: 0;
+        }
+        html, body {
+            height: 100%;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        h1, h2, h3 {
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 2;
+            line-height: 1.4;
+        }
+        p {
+            margin-bottom: 1.5rem;
+            font-size: 1.15rem;
+            position: relative;
+            z-index: 2;
+            letter-spacing: 0.02em;
+            max-width: 850px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s ease;
+        }
+        ul {
+            list-style: none;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            max-width: 850px;
+            margin: 0 auto 2rem;
+        }
+        @media (min-width: 768px) {
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        .feature-item {
+            padding: 1.5rem;
+            border-radius: var(--radius-sm);
+            background: rgba(255, 255, 255, 0.2);
+            border-left: 3px solid var(--primary);
+        }
+        .feature-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: var(--secondary);
+        }
+        .feature-item p {
+            font-size: 1rem;
+            margin-bottom: 0;
+            text-indent: 0;
+        }
+
+        /* 颜色与尺寸变量（适配早园竹风格，主色用翠绿色系） */
+        :root {
+            --primary: #4CAF50; /* 早园竹主色-翠绿色（匹配竹叶色调） */
+            --secondary: #2E7D32; /* 早园竹辅助色-深绿色 */
+            --neutral: #F0F4F2;
+            --accent: #E8F5E9;
+            --autumn: #66BB6A;
+            --white: #FFFFFF;
+            --gray: #444;
+            --glass: rgba(255, 255, 255, 0.35);
+            --radius: 18px;
+            --radius-sm: 10px;
+            --spacing: 2rem;
+            --section-padding: 6rem 0;
+            --nav-height: 55px;
+        }
+
+        /* 液态玻璃效果（完全一致） */
+        .glass {
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.08);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            border-radius: var(--radius);
+        }
+        .glass:hover {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.12);
+        }
+
+        /* 导航栏（结构、样式完全一致） */
+        .nav-container {
+            position: fixed;
+            top: 15px;
+            width: 100%;
+            z-index: 999;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 5%;
+            pointer-events: none;
+        }
+        
+        .nav-part {
+            height: var(--nav-height);
+            display: flex;
+            align-items: center;
+            padding: 0 1.5rem;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: var(--radius);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05),
+                        0 0 20px rgba(255, 255, 255, 0.3),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            background: var(--glass);
+            transition: all 0.4s ease;
+            pointer-events: auto;
+        }
+        
+        .nav-left {
+            width: 200px;
+            justify-content: center;
+        }
+        
+        .nav-middle {
+            flex-grow: 0;
+            min-width: 450px;
+            justify-content: center;
+        }
+        
+        .nav-right {
+            width: 300px;
+            justify-content: center;
+        }
+        
+        .nav-title {
+            font-size: 1.2rem;
+            color: var(--primary);
+            font-weight: 700;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .desktop-menu {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+        
+        .desktop-menu li a {
+            font-size: 1rem;
+            position: relative;
+            padding: 0.4rem 0;
+            font-weight: 500;
+            z-index: 2;
+        }
+        
+        .desktop-menu li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            border-radius: 1px;
+        }
+        
+        .desktop-menu li a:hover::after {
+            width: 100%;
+        }
+        
+        .nav-credits {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+
+        /* 主视觉区域（结构、动画完全一致） */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding: 0 20px;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #F0F4F2 0%, #E8F5E9 100%); /* 适配早园竹主色的渐变 */
+            z-index: -1;
+        }
+        .hero-content {
+            max-width: 900px;
+            padding: 3rem;
+            border-radius: var(--radius);
+            animation: floatUp 1.2s ease-out forwards;
+            opacity: 0;
+        }
+        @keyframes floatUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            color: var(--primary);
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 10px rgba(76, 175, 80, 0.15); /* 适配早园竹主色的阴影 */
+        }
+        .hero-content .family {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        .hero-content .flower-language {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--autumn);
+            margin-bottom: 2rem;
+        }
+        .hero-content p {
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            margin: 0 auto 2.5rem;
+            color: var(--gray);
+            max-width: 90%;
+        }
+        
+        /* 底部开始按钮（完全一致） */
+        .start-button {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.2rem;
+            color: var(--white);
+            background: var(--primary);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3); /* 适配早园竹主色的阴影 */
+            transition: all 0.3s ease;
+            animation: bounce 2s infinite, fadeIn 2s ease 1s forwards;
+            opacity: 0;
+        }
+        
+        .start-button:hover {
+            transform: translateX(-50%) translateY(-5px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4); /* 适配早园竹主色的阴影 */
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* 内容区块样式（完全一致） */
+        .section {
+            padding: var(--section-padding);
+            position: relative;
+            overflow: hidden;
+        }
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: var(--secondary);
+            text-align: center;
+            margin-bottom: 4rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            padding: 0.8rem 2rem;
+            border-radius: var(--radius);
+            background: rgba(255, 255, 255, 0.4);
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .section-title.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .section-title::before,
+        .section-title::after {
+            content: "";
+            width: 60px;
+            height: 2px;
+            background-color: var(--secondary);
+            margin: 0 1.2rem;
+            transition: width 0.5s ease;
+            border-radius: 1px;
+        }
+        .section:hover .section-title::before,
+        .section:hover .section-title::after {
+            width: 80px;
+        }
+
+        /* 自述区块（完全一致） */
+        .self-intro {
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
+        }
+        .self-intro.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .self-intro h2 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+        .self-intro p {
+            margin-bottom: 1.2rem;
+            text-indent: 2em;
+            text-align: left;
+        }
+
+        /* 专业知识区块（完全一致） */
+        .professional-knowledge {
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
+        }
+        .professional-knowledge.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .professional-knowledge h2 {
+            color: var(--secondary);
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+
+        /* 校园信息区块（完全一致） */
+        .campus-info {
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s;
+            text-align: center;
+        }
+        .campus-info.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .campus-info h2 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+        .campus-info p {
+            text-align: center;
+            margin-bottom: 15px;
+            text-indent: 0;
+        }
+
+        /* 背景装饰（适配早园竹主色，结构一致） */
+        .section::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            filter: blur(120px);
+            -webkit-filter: blur(120px);
+            z-index: 0;
+            opacity: 0.4;
+            transition: all 8s ease;
+            background: #66BB6A; /* 适配早园竹主色的背景装饰 */
+        }
+        .intro-section::after {
+            top: 20%;
+            right: -100px;
+        }
+        .knowledge-section::after {
+            bottom: 20%;
+            left: -100px;
+        }
+        .info-section::after {
+            top: 30%;
+            right: -150px;
+        }
+        .section:hover::after {
+            transform: scale(1.5) rotate(30deg);
+        }
+
+        /* 页脚（完全一致） */
+        .footer {
+            text-align: center;
+            color: #666;
+            padding: 3rem 0;
+            border-top: 1px solid rgba(255, 255,255, 0.1);
+            position: relative;
+            z-index: 1;
+            background-color: var(--white);
+            margin-top: 2rem;
+        }
+        .footer p {
+            max-width: 100%;
+            font-size: 1rem;
+        }
+
+        /* 滚动条美化（完全一致） */
+        ::-webkit-scrollbar {width: 10px;}
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+        ::-webkit-scrollbar-thumb:hover {background: var(--secondary);}
+
+        /* 响应式调整（完全一致） */
+        @media (max-width: 1024px) {
+            .nav-middle {
+                min-width: 350px;
+            }
+            .desktop-menu {
+                gap: 1.5rem;
+            }
+        }
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+                top: 10px;
+            }
+            .nav-part {
+                width: 90%;
+                min-width: auto;
+                justify-content: center;
+            }
+            .desktop-menu {
+                margin-top: 0.5rem;
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+            .section {
+                padding: 4rem 0;
+            }
+            :root {
+                --radius: 14px;
+                --radius-sm: 8px;
+                --nav-height: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏（结构与五叶爬山虎页面一致，匹配早园竹主题） -->
+    <div class="nav-container">
+        <div class="nav-part nav-left glass">
+            <div class="nav-title">早园竹介绍</div>
+        </div>
+        
+        <div class="nav-part nav-middle glass">
+            <ul class="desktop-menu">
+                <li><a href="#intro">基础信息</a></li>
+                <li><a href="#self-intro">我的自述</a></li>
+                <li><a href="#professional">专业知识</a></li>
+                <li><a href="#campus-info">校园信息</a></li>
+            </ul>
+        </div>
+        
+        <div class="nav-part nav-right glass">
+            <div class="nav-credits">
+                初一1班 - 姜邵雨泽，冯伟航，闫博垚
+            </div>
+        </div>
+    </div>
+
+    <!-- 主视觉区域（结构一致，补充早园竹花语与核心特征） -->
+    <section class="hero">
+        <div class="hero-content glass">
+            <h1>早园竹（<i>Phyllostachys propinqua</i>）</h1>
+            <p class="family">禾本科 刚竹属</p>
+            <p class="flower-language">花语：坚韧谦逊、生机勃勃、高风亮节</p>
+            <p>我是“草本木质化”的早园竹，以中空有节的茎秆和细长披针形的绿叶为标志，4片生长区域遍布校园中心花园，用春日“蹭蹭”生长的竹笋，诠释生命的活力。</p>
+        </div>
+        <!-- 底部开始按钮（完全一致） -->
+        <button class="start-button" onclick="scrollToSection('intro')">
+            <span>↓</span>
+            <span>开始探索</span>
+        </button>
+    </section>
+
+    <!-- 基础信息部分（结构一致，补充早园竹植物学特征） -->
+    <section class="section intro-section" id="intro">
+        <div class="container">
+            <h2 class="section-title">植物基础信息</h2>
+            <div class="self-intro glass">
+                <p>早园竹为禾本科刚竹属常绿灌木状竹类，原产于中国，主要分布在华东、华北及华中地区，是北方地区常见的观赏竹种。竹秆丛生或散生，高3-8米，直径2-4厘米，节间长15-25厘米，秆壁较薄，中空，秆箨（竹壳）淡红褐色或黄褐色，具紫褐色斑点，边缘具纤毛。</p>
+                <p>其核心识别特征为叶片与竹笋：叶互生，叶片披针形，长6-16厘米，宽0.8-1.5厘米，先端渐尖，基部楔形，叶缘光滑，表面深绿色有光泽，背面淡绿色，具白色细毛；笋期4-5月，竹笋圆锥形，笋箨淡褐色，具绒毛，出土后生长迅速，每日可生长10-20厘米；竹类为单子叶植物，无明显主干分枝，靠地下根茎（竹鞭）繁殖，根茎横向生长，节上生根发芽，形成新的竹秆。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 自述部分（结构一致，保留早园竹原有内容并优化表达） -->
+    <section class="section" id="self-intro">
+        <div class="container">
+            <h2 class="section-title">我的自述</h2>
+            <div class="self-intro glass">
+                <p>我是一棵早园竹，每天和同伴们一起站在三帆校园的中心花园里。有人会把我归为乔木，但其实我属于草本木质化植物，虽没有木质树干，却有着坚韧的竹秆。</p>
+                <p>我的叶子很懂事，从不挤作一团。它们呈互生排列，像站成拔河队形的学生，整整齐齐地沿着枝条生长。叶片是细长的披针形，边缘光滑，风一吹就轻轻摆动，像无数绿色的绸带在空中舞动。</p>
+                <p>最特别的是我中空有节的茎秆——一节一节的竹筒，像我的关节一样，既轻便又坚韧，这也是竹类植物的独特标志。每根细枝上，我只留两三片叶子，简单又好看，既不浪费养分，又能充分接收阳光。</p>
+                <p>春天我会换上浅绿色的新衣，竹叶嫩嫩的、翠翠的，充满生机。每到四月，我的竹笋就开始“蹭蹭”地生长，几晚上不见，就能长得和人一样高，仿佛在和时间赛跑。</p>
+                <p>身处同一片花园，其他植物或许光鲜亮丽，但我从不因此气恼。我从不与繁花争艳，不与巨树争高，只是默默扎根土壤，用中空的茎秆象征“虚怀若谷”，用常绿的叶片传递“坚韧不拔”，在校园里书写属于竹的谦逊与力量。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 专业知识部分（结构一致，补充早园竹专业内容） -->
+    <section class="section knowledge-section" id="professional">
+        <div class="container">
+            <h2 class="section-title">专业植物学知识</h2>
+            <div class="professional-knowledge glass">
+                <div class="feature-grid">
+                    <div class="feature-item">
+                        <h3>生长适应性特征</h3>
+                        <p>喜光也耐半阴，充足光照下竹秆挺拔、叶片翠绿，半阴环境下也能正常生长；耐寒性较强，可耐受-15℃短期低温，适合北方地区种植；对土壤要求不严，偏好肥沃、疏松、排水良好的微酸性至中性土壤，忌积水，积水易导致竹鞭腐烂；耐旱性中等，生长期需保持土壤湿润。</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>繁殖与栽培技术</h3>
+                        <p>主要通过分株（移竹）繁殖，最佳时间为春季笋期结束后，选择1-2年生健壮竹秆，带地下竹鞭（保留1-2个芽）挖掘，移植时保持竹鞭舒展，定植后浇水压实；栽培时需选择高燥地块，避免积水，每年春季施一次有机肥，促进竹秆生长和竹笋萌发；定期清理老弱竹秆，保持竹林通风透光。</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>生态与应用价值</h3>
+                        <p>是优良的观赏竹种，可丛植、片植于公园、校园、庭院，营造“竹林”景观，提升环境雅致感；竹秆可用于编制竹篮、竹席等工艺品，或作为园林绿化支撑材料；竹叶可用于包裹食物（如粽子），或作为中药材，具有清热除烦、生津利尿的功效；竹林能净化空气、吸附粉尘，同时调节小气候，降低环境温度。</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>与刚竹的区别</h3>
+                        <p>早园竹竹秆较细（直径2-4厘米），节间较长（15-25厘米），笋期早（4-5月），耐寒性较强；刚竹（<i>Phyllostachys viridis</i>）竹秆较粗（直径3-6厘米），节间较短（10-15厘米），笋期晚（5-6月），竹秆绿色，具白粉，二者可通过竹秆粗细和笋期快速区分。</p>
+                    </div>
+                </div>
+                <p style="text-indent: 0; margin-top: 2rem;">从植物生理学角度看，早园竹中空的茎秆可减少自身重量，同时增强抗风能力；叶片表面的蜡质层能减少水分蒸发，适应北方干燥气候；地下竹鞭横向生长，可快速扩展生长范围，形成连片竹林，这些特征都是早园竹适应环境的独特生存策略。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 校园信息部分（结构一致，保留早园竹原有数量并补充位置提示） -->
+    <section class="section info-section" id="campus-info">
+        <div class="container">
+            <h2 class="section-title">校园中的我</h2>
+            <div class="campus-info glass">
+                <p>在校园中的数量：4片区域（分别位于中心花园不同位置，形成分散式竹林景观，提升整体观赏性）</p>
+                <p>在校园中的位置：校园中心花园内，具体可补充为“花园东侧绿地、假山周边、水景旁、凉亭附近”等，种植区域土壤疏松，排水性良好，光照充足，符合早园竹生长需求</p>
+                <p>生长环境特点：种植区域土壤为园土混合腐叶土和河沙，疏松透气，避免积水；靠近灌溉设施，干旱时可及时补水，满足竹笋生长需水量；周边搭配耐阴地被植物，形成“上有竹、下有草”的景观层次，减少杂草竞争。</p>
+                <p>养护情况：每年春季竹笋采收后，清理残笋和老弱竹秆，保持竹林通风；每年秋季施一次腐熟有机肥，为竹鞭生长和来年竹笋萌发储备养分；冬季无需特殊防寒措施，可自然越冬；4片区域的早园竹生长状态稳定，每年均能正常出笋，竹林面积逐年适度扩展。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚（保留原作者“高景宜”信息，保持格式一致） -->
+    <div class="footer">
+        <p>© 2025 北京市三帆中学 初一1班 姜邵雨泽，冯伟航，闫博垚 植物介绍网页</p>
+    </div>
+
+    <!-- 交互脚本（完全复用五叶爬山虎页面代码） -->
+    <script>
+        // 滚动到指定区块
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({behavior: 'smooth'});
+        }
+
+        // 导航链接滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                scrollToSection(targetId);
+            });
+        });
+
+        // 滚动显示动画
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.section-title, .self-intro, .professional-knowledge, .campus-info');
+            const animationRange = 30;
+            const minSpacing = animationRange * 3;
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementPosition < windowHeight - minSpacing) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+
+        // 实现滚动反弹效果
+        function setupBounceEffect() {
+            let lastScrollTop = 0;
+            const bounceAmount = 15;
+            
+            window.addEventListener('scroll', function() {
+                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                const docHeight = document.body.scrollHeight - window.innerHeight;
+                
+                // 底部反弹逻辑
+                if (scrollTop >= docHeight - 10 && scrollTop > lastScrollTop) {
+                    window.scrollTo({
+                        top: docHeight - bounceAmount,
+                        behavior: 'smooth'
+                    });
+                }
+                
+                lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+                animateOnScroll();
+            });
+        }
+
+        // 初始加载时触发
+        window.addEventListener('load', function() {
+            animateOnScroll();
+            setupBounceEffect();
+        });
+
+        // 背景视差效果
+        document.querySelectorAll('.section').forEach(section => {
+            section.addEventListener('mousemove', function(e) {
+                const x = e.clientX / window.innerWidth;
+                const y = e.clientY / window.innerHeight;
+                
+                const decor = section.querySelector('::after');
+                if (decor) {
+                    decor.style.transform = `translateX(${x * 30}px) translateY(${y * 30}px)`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

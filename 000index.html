@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三帆校园植物档案</title>
+    <style>
+        /* 基础样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f8faf6;
+            background-image: 
+                linear-gradient(rgba(248, 250, 246, 0.8), rgba(248, 250, 246, 0.8)),
+                url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%238db57f' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            padding: 20px;
+        }
+
+        /* 标题样式 */
+        .header-container {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px 0;
+        }
+
+        .main-title {
+            color: #2d5d3b;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            position: relative;
+            display: inline-block;
+            padding: 0 30px;
+        }
+
+        .main-title::before,
+        .main-title::after {
+            content: "🌿";
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .main-title::before { left: 0; }
+        .main-title::after { right: 0; }
+
+        .sub-title {
+            color: #5a7d5e;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .divider {
+            width: 120px;
+            height: 3px;
+            background-color: #8db57f;
+            margin: 0 auto 20px;
+            border-radius: 3px;
+        }
+
+        /* 地图容器 */
+        .map-container {
+            max-width: 1000px;
+            margin: 0 auto 40px;
+            border: 1px solid #d1dbbc;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            background-color: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .campus-map {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* 红旗标记样式 */
+        .flag {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            transform-origin: bottom center;
+            transition: transform 0.3s ease;
+            z-index: 10;
+        }
+
+        .flag:hover {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .flag::after {
+            content: attr(data-number);
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #e74c3c;
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* 红旗位置定位 */
+        .flag-1 { top: 15%; left: 12%; }      /* 操场 */
+        .flag-2 { top: 35%; left: 18%; }      /* 北教学楼北侧 */
+        .flag-3 { top: 35%; left: 45%; }      /* 北教学楼东侧 */
+        .flag-4 { top: 45%; left: 25%; }      /* 北教学楼南侧 */
+        .flag-5 { top: 53%; left: 25%; }      /* 北花园西北区域 */
+        .flag-6 { top: 53%; left: 40%; }      /* 北花园东北区域 */
+        .flag-7 { top: 60%; left: 25%; }      /* 北花园西南区域 */
+        .flag-8 { top: 60%; left: 40%; }      /* 中心花园区域 */
+        .flag-9 { top: 73%; left: 25%; }      /* 南花园西北区域 */
+        .flag-10 { top: 73%; left: 40%; }     /* 南花园东北区域 */
+        .flag-11 { top: 80%; left: 25%; }     /* 南花园西南区域 */
+        .flag-12 { top: 80%; left: 40%; }     /* 南花园东南区域 */
+
+        /* 植物区域容器 */
+        .plants-container {
+            max-width: 1000px;
+            margin: 0 auto 50px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            display: none;
+        }
+
+        .plants-container.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .area-title {
+            color: #2d5d3b;
+            font-size: 22px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #8db57f;
+            display: flex;
+            align-items: center;
+        }
+
+        .area-title::before {
+            content: "📍";
+            margin-right: 10px;
+        }
+
+        .plants-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .plant-link {
+            background-color: #f8faf6;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid #e1e8d9;
+            text-decoration: none;
+            display: block;
+            color: #2d5d3b;
+        }
+
+        .plant-link:hover {
+            background-color: #eaf5e6;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+
+        /* 底部样式 */
+        .footer-note {
+            text-align: center;
+            color: #6b7d69;
+            margin-top: 30px;
+            padding: 20px;
+            border-top: 1px dashed #d1dbbc;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* 动画效果 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .main-title { font-size: 28px; }
+            .plants-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+            .flag { width: 24px; height: 24px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 标题区域 -->
+    <div class="header-container">
+        <h1 class="main-title">三帆校园植物档案</h1>
+        <div class="divider"></div>
+        <p class="sub-title">点击地图上的红色定位点查看对应区域的植物分布</p>
+    </div>
+
+    <!-- 校园地图容器 -->
+    <div class="map-container">
+        <!-- 校园地图图片 -->
+        <img src="https://p3-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/aafab9a1d98e4b48a49653977ab8031b.png~tplv-a9rns2rl98-24:720:720.png?rcl=2025102209042012AE2AB42D5C73A42211&rk3s=8e244e95&rrcfp=8a172a1a&x-expires=1761699861&x-signature=hBUhdTGOp8Sfd5I71J%2B%2FZNj5Wfg%3D" 
+             alt="三帆校园地图" class="campus-map">
+        
+        <!-- 红旗标记 - 12个定位点 -->
+        <div class="flag flag-1" data-number="1" data-area="操场"></div>
+        <div class="flag flag-2" data-number="2"data-area="北教学楼北侧"></div>
+        <div class="flag flag-3" data-number="3" data-area="北教学楼东侧"></div>
+        <div class="flag flag-4" data-number="4" data-area="北教学楼南侧"></div>
+        <div class="flag flag-5" data-number="5" data-area="北花园西北区域"></div>
+        <div class="flag flag-6" data-number="6" data-area="北花园东北区域"></div>
+        <div class="flag flag-7" data-number="7" data-area="北花园西南区域"></div>
+        <div class="flag flag-8" data-number="8" data-area="北花园东南区域"></div>
+        <div class="flag flag-9" data-number="9" data-area="南花园西北区域"></div>
+        <div class="flag flag-10" data-number="10" data-area="南花园东北区域"></div>
+        <div class="flag flag-11" data-number="11" data-area="南花园西南区域"></div>
+        <div class="flag flag-12" data-number="12" data-area="南花园东南区域"></div>
+    </div>
+	 
+
+    <!-- 植物区域展示容器 -->
+    <div class="plants-container" id="plants-area">
+        <h2 class="area-title" id="area-title">区域植物列表</h2>
+        <div class="plants-grid" id="plants-grid">
+            <!-- 植物链接将通过JS动态生成 -->
+        </div>
+    </div>
+
+    <!-- 底部说明 -->
+    <div class="footer-note">
+        三帆校园植物档案 | 点击地图上的红色定位点查看对应区域植物 | 共收录41种校园植物
+    </div>
+
+    <script>
+        // 植物数据 - 包含12个区域
+        const plantData = {
+            1: {
+                area: "操场",
+                plants: [
+                    {name: "银杏树", url: "yinxing.html"},           
+                    {name: "爬山虎", url: "pashanhu.html"}
+                  
+                ]
+            },
+            2: {
+                area: "北教学楼北侧",
+                plants: [
+                    {name: "悬铃木", url: "longzhuahuai.html"},
+                    {name: "毛泡桐", url: "maopaotong.html"},
+                    {name: "爬山虎", url: "pashanhu.html"},
+                    {name: "玉簪花", url: "yuzanhua.html"}
+                ]
+            },
+            3: {
+                area: "北教学楼东侧",
+                plants: [
+                    {name: "西府海棠", url: "xifuhaitang.html"},
+                    {name: "国槐", url: "guohuai.html"},
+                    {name: "大叶黄杨", url: "dayehuangyang.html"}
+                ]
+            },
+            4: {
+                area: "北教学楼南侧",
+                plants: [
+                    {name: "紫叶李", url: "ziyeli.html"},
+		    {name: "大叶黄杨", url: "dayehuangyang.html"},
+                    {name: "龙爪槐", url: "longzhuahuai.html"},
+                    {name: "黄刺玫", url: "huangcimei.html"}
+                ]
+            },
+            5: {
+                area: "北花园西北区域",
+                plants: [
+			{name: "紫叶李", url: "ziyeli.html"},
+			{name: "大叶黄杨", url: "dayehuangyang.html"},
+                   	{name: "龙爪槐", url: "longzhuahuai.html"},
+			{name: "银杏树", url: "yinxing.html"},  
+                    	{name: "日本晚樱", url: "ribenwanying.html"},
+			{name: "玉兰", url: "yulan.html"},		
+                    	{name: "蜡梅", url: "lamei.html"},
+                    	{name: "珍珠梅", url: "zhenzhumei.html"},
+                    	{name: "丁香", url: "dingxiang.html"},
+                    	{name: "圆柏", url: "yuanbai.html"},
+			{name: "女贞", url: "nvzhen.html"}
+                ]
+            },
+            6: {
+                area: "北花园东北区域",
+                plants: [
+                    {name: "紫叶李", url: "ziyeli.html"},
+		    {name: "大叶黄杨", url: "dayehuangyang.html"},
+                    {name: "龙爪槐", url: "longzhuahuai.html"},	                    
+		    {name: "玉兰", url: "yulan.html"},                    
+                    {name: "珍珠梅", url: "zhenzhumei.html"},
+                    {name: "金银木", url: "jinyinmu.html"},
+                    {name: "鸡爪槭（红枫）", url: "jizhuaqi.html"},
+                    {name: "迎春", url: "yingchun.html"},
+                    {name: "红瑞木", url: "hongruimu.html"},
+		    {name: "早园竹", url: "zaoyuanzhu.html"},
+                    {name: "紫藤", url: "ziteng.html"}
+                ]
+            },
+            7: {
+                area: "北花园西南区域",
+                plants: [
+                    {name: "山楂树", url: "shanzhashu.html"},
+                    {name: "金银木", url: "jinyinmu.html"},
+                    {name: "大叶黄杨", url: "dayehuangyang.html"},
+		    {name: "银杏树", url: "yinxing.html"},  
+                    {name: "日本晚樱", url: "ribenwanying.html"},
+		    {name: "木槿", url: "mujin.html"},		
+                    {name: "丁香", url: "dingxiang.html"},
+                    {name: "油松", url: "yousong.html"},
+		    {name: "连翘", url: "lianqiao.html"}                
+ 		]
+            },
+            8: {
+                area: "北花园东南区域",
+                plants: [
+                    {name: "大叶黄杨", url: "dayehuangyang.html"},
+                    {name: "龙爪槐", url: "longzhuahuai.html"}, 
+                    {name: "女贞", url: "nvzhen.html"},
+                    {name: "金银木", url: "jinyinmu.html"},
+                    {name: "日本晚樱", url: "ribenwanying.html"},
+                    {name: "丁香", url: "dingxiang.html"},                    
+                    {name: "紫藤", url: "ziteng.html"},
+		    {name: "锦带", url: "jindai.html"},
+                    {name: "月季", url: "yueji.html"},
+                    {name: "牡丹", url: "mudan.html"}
+                ]
+            },
+            9: {
+                area: "南教学楼周边",
+                plants: [
+		    {name: "银杏树", url: "yinxing.html"},  
+		    {name: "紫叶李", url: "ziyeli.html"},                  
+		    {name: "西府海棠", url: "xifuhaitang.html"},
+		    {name: "女贞", url: "nvzhen.html"},
+		    {name: "大叶黄杨", url: "dayehuangyang.html"},
+		    {name: "小叶黄杨", url: "xiaoyehuangyang.html"},
+		    {name: "碧桃", url: "bitao.html"},
+		    {name: "山楂树", url: "shanzhashu.html"},
+		    {name: "紫薇", url: "ziwei.html"},
+		    {name: "蛇鞭菊", url: "shebianju.html"},
+		    {name: "月季", url: "yueji.html"}
+                ]
+            },
+            10: {
+                area: "南花园东北区域",
+                plants: [
+		    {name: "龙爪槐", url: "longzhuahuai.html"},
+		    {name: "日本晚樱", url: "ribenwanying.html"},
+		    {name: "榆叶梅", url: "yuyemei.html"},
+		    {name: "木槿", url: "mujin.html"},		
+                    {name: "丁香", url: "dingxiang.html"},
+		    {name: "女贞", url: "nvzhen.html"},
+		    {name: "大叶黄杨", url: "dayehuangyang.html"},
+		    {name: "小叶黄杨", url: "xiaoyehuangyang.html"},
+		    {name: "连翘", url: "lianqiao.html"},
+		    {name: "红瑞木", url: "hongruimu.html"},
+ 		    {name: "紫薇", url: "ziwei.html"},
+		    {name: "金银木", url: "jinyinmu.html"},
+                    {name: "玉簪花", url: "yuzanhua.html"},
+                    {name: "绣线菊", url: "xiuxianju.html"},
+                    {name: "月季", url: "yueji.html"},
+		    {name: "早园竹", url: "zaoyuanzhu.html"}                    
+                ]
+            },
+            11: {
+                area: "南花园西南区域",
+                plants: [
+		    {name: "龙爪槐", url: "longzhuahuai.html"},
+		    {name: "银杏树", url: "yinxing.html"}, 
+		    {name: "元宝枫", url: "yuanbaofeng.html"}, 
+		    {name: "日本晚樱", url: "ribenwanying.html"},
+		    {name: "女贞", url: "nvzhen.html"},
+		    {name: "大叶黄杨", url: "dayehuangyang.html"},
+		    {name: "碧桃", url: "bitao.html"},
+		    {name: "连翘", url: "lianqiao.html"},
+		    {name: "金银木", url: "jinyinmu.html"},
+		    {name: "玉簪花", url: "yuzanhua.html"},
+		    {name: "棣棠", url: "ditang.html"},
+		    {name: "鸢尾", url: "yuanwei.html"},
+ 		    {name: "月季", url: "yueji.html"}
+		    ]
+            },
+            12: {
+                area: "南花园东南区域",
+                plants: [
+		    {name: "龙爪槐", url: "longzhuahuai.html"},
+		    {name: "紫叶李", url: "ziyeli.html"},
+		    {name: "元宝枫", url: "yuanbaofeng.html"}, 
+		    {name: "榆叶梅", url: "yuyemei.html"},
+		    {name: "女贞", url: "nvzhen.html"},
+		    {name: "大叶黄杨", url: "dayehuangyang.html"},
+		    {name: "连翘", url: "lianqiao.html"},
+		    {name: "金银木", url: "jinyinmu.html"},
+		    {name: "绣线菊", url: "xiuxianju.html"},
+ 		    {name: "棣棠", url: "ditang.html"},
+                    {name: "早园竹", url: "zaoyuanzhu.html"} 
+                    
+                ]
+            }
+        };
+
+        // 获取DOM元素
+        const flags = document.querySelectorAll('.flag');
+        const plantsContainer = document.getElementById('plants-area');
+        const areaTitle = document.getElementById('area-title');
+        const plantsGrid = document.getElementById('plants-grid');
+
+        // 为每个红旗添加点击事件
+        flags.forEach(flag => {
+            // 创建红旗图标
+            const flagIcon = document.createElement('div');
+            flagIcon.style.width = '100%';
+            flagIcon.style.height = '100%';
+            flagIcon.style.backgroundImage = "url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22%23e74c3c%22%3E%3Cpath d=%22M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5%22/%3E%3C/svg%3E')";
+            flag.appendChild(flagIcon);
+
+            // 点击事件
+            flag.addEventListener('click', () => {
+                const areaNumber = flag.getAttribute('data-number');
+                const areaData = plantData[areaNumber];
+                
+                // 更新区域标题
+                areaTitle.textContent = `${areaData.area} 植物列表`;
+                
+                // 清空并生成植物链接
+                plantsGrid.innerHTML = '';
+                areaData.plants.forEach(plant => {
+                    const plantLink = document.createElement('a');
+                    plantLink.href = plant.url;
+                    plantLink.className = 'plant-link';
+                    plantLink.textContent = plant.name;
+                    plantsGrid.appendChild(plantLink);
+                });
+                
+                // 显示植物区域容器
+                plantsContainer.classList.add('active');
+                
+                // 滚动到植物列表
+                plantsContainer.scrollIntoView({behavior: 'smooth', block: 'start'});
+            });
+        });
+    </script>
+</body>
+</html>

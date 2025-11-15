@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>碧桃介绍 | 四季之美</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            border-radius: inherit;
+        }
+        body {
+            font-family: "Microsoft YaHei", "SimSun", serif;
+            background-color: #F0F4F2;
+            color: #333;
+            line-height: 1.8;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            padding: 0;
+            margin: 0;
+        }
+        html, body {
+            height: 100%;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        h1, h2, h3 {
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 2;
+            line-height: 1.4;
+        }
+        p {
+            margin-bottom: 1.5rem;
+            font-size: 1.15rem;
+            position: relative;
+            z-index: 2;
+            letter-spacing: 0.02em;
+            max-width: 850px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s ease;
+        }
+        ul {
+            list-style: none;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            max-width: 850px;
+            margin: 0 auto 2rem;
+        }
+        @media (min-width: 768px) {
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        .feature-item {
+            padding: 1.5rem;
+            border-radius: var(--radius-sm);
+            background: rgba(255, 255, 255, 0.2);
+            border-left: 3px solid var(--primary);
+        }
+        .feature-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: var(--secondary);
+        }
+        .feature-item p {
+            font-size: 1rem;
+            margin-bottom: 0;
+            text-indent: 0;
+        }
+
+        /* 颜色与尺寸变量（适配碧桃风格，主色用粉红色系） */
+        :root {
+            --primary: #FF69B4; /* 碧桃主色-粉红色（匹配花朵色调） */
+            --secondary: #FF1493; /* 碧桃辅助色-深粉色 */
+            --neutral: #F0F4F2;
+            --accent: #FFE4E1;
+            --autumn: #FF87B5;
+            --white: #FFFFFF;
+            --gray: #444;
+            --glass: rgba(255, 255, 255, 0.35);
+            --radius: 18px;
+            --radius-sm: 10px;
+            --spacing: 2rem;
+            --section-padding: 6rem 0;
+            --nav-height: 55px;
+        }
+
+        /* 液态玻璃效果（完全一致） */
+        .glass {
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.08);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            border-radius: var(--radius);
+        }
+        .glass:hover {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.12);
+        }
+
+        /* 导航栏（结构、样式完全一致） */
+        .nav-container {
+            position: fixed;
+            top: 15px;
+            width: 100%;
+            z-index: 999;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 5%;
+            pointer-events: none;
+        }
+        
+        .nav-part {
+            height: var(--nav-height);
+            display: flex;
+            align-items: center;
+            padding: 0 1.5rem;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: var(--radius);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05),
+                        0 0 20px rgba(255, 255, 255, 0.3),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            background: var(--glass);
+            transition: all 0.4s ease;
+            pointer-events: auto;
+        }
+        
+        .nav-left {
+            width: 200px;
+            justify-content: center;
+        }
+        
+        .nav-middle {
+            flex-grow: 0;
+            min-width: 450px;
+            justify-content: center;
+        }
+        
+        .nav-right {
+            width: 300px;
+            justify-content: center;
+        }
+        
+        .nav-title {
+            font-size: 1.2rem;
+            color: var(--primary);
+            font-weight: 700;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .desktop-menu {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+        
+        .desktop-menu li a {
+            font-size: 1rem;
+            position: relative;
+            padding: 0.4rem 0;
+            font-weight: 500;
+            z-index: 2;
+        }
+        
+        .desktop-menu li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            border-radius: 1px;
+        }
+        
+        .desktop-menu li a:hover::after {
+            width: 100%;
+        }
+        
+        .nav-credits {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+
+        /* 主视觉区域（结构、动画完全一致，补充图片模块） */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding: 0 20px;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #F0F4F2 0%, #FFE4E1 100%); /* 适配碧桃主色的渐变 */
+            z-index: -1;
+        }
+        .hero-content {
+            max-width: 900px;
+            padding: 3rem;
+            border-radius: var(--radius);
+            animation: floatUp 1.2s ease-out forwards;
+            opacity: 0;
+        }
+        @keyframes floatUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            color: var(--primary);
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 10px rgba(255, 105, 180, 0.15); /* 适配碧桃主色的阴影 */
+        }
+        .hero-content .family {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        .hero-content .flower-language {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--autumn);
+            margin-bottom: 2rem;
+        }
+        .hero-content p {
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            margin: 0 auto 2.5rem;
+            color: var(--gray);
+            max-width: 90%;
+        }
+
+        /* 植物图片模块（补充原页面缺失部分，保持格式一致） */
+        .plant-img {
+            width: 100%;
+            max-width: 850px;
+            height: auto;
+            overflow: hidden;
+            margin: 2rem auto;
+            border-radius: var(--radius);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+        .plant-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .plant-img:hover img {
+            transform: scale(1.02);
+        }
+        
+        /* 底部开始按钮（完全一致） */
+        .start-button {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.2rem;
+            color: var(--white);
+            background: var(--primary);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3); /* 适配碧桃主色的阴影 */
+            transition: all 0.3s ease;
+            animation: bounce 2s infinite, fadeIn 2s ease 1s forwards;
+            opacity: 0;
+        }
+        
+        .start-button:hover {
+            transform: translateX(-50%) translateY(-5px);
+            box-shadow: 0 6px 20px rgba(255, 105, 180, 0.4); /* 适配碧桃主色的阴影 */
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* 内容区块样式（完全一致） */
+        .section {
+            padding: var(--section-padding);
+            position: relative;
+            overflow: hidden;
+        }
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: var(--secondary);
+            text-align: center;
+            margin-bottom: 4rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            padding: 0.8rem 2rem;
+            border-radius: var(--radius);
+            background: rgba(255, 255, 255, 0.4);
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .section-title.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .section-title::before,
+        .section-title::after {
+            content: "";
+            width: 60px;
+            height: 2px;
+            background-color: var(--secondary);
+            margin: 0 1.2rem;
+            transition: width 0.5s ease;
+            border-radius: 1px;
+        }
+        .section:hover .section-title::before,
+        .section:hover .section-title::after {
+            width: 80px;
+        }
+
+        /* 自述区块（完全一致） */
+        .self-intro {
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
+        }
+        .self-intro.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .self-intro h2 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+        .self-intro p {
+            margin-bottom: 1.2rem;
+            text-indent: 2em;
+            text-align: left;
+        }
+
+        /* 专业知识区块（补充原页面缺失部分，完全一致） */
+        .professional-knowledge {
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
+        }
+        .professional-knowledge.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .professional-knowledge h2 {
+            color: var(--secondary);
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+
+        /* 校园信息区块（补充原页面缺失的地图模块，完全一致） */
+        .campus-info {
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s;
+            text-align: center;
+        }
+        .campus-info.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .campus-info h2 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+        .campus-info p {
+            text-align: center;
+            margin-bottom: 15px;
+            text-indent: 0;
+        }
+        .map-img {
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+            overflow: hidden;
+            margin: 1.5rem auto;
+            border-radius: var(--radius);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+        .map-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /*背景装饰（适配碧桃主色，结构一致） */
+        .section::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            filter: blur(120px);
+            -webkit-filter: blur(120px);
+            z-index: 0;
+            opacity: 0.4;
+            transition: all 8s ease;
+            background: #FF87B5; /* 适配碧桃主色的背景装饰 */
+        }
+        .intro-section::after {
+            top: 20%;
+            right: -100px;
+        }
+        .knowledge-section::after {
+            bottom: 20%;
+            left: -100px;
+        }
+        .info-section::after {
+            top: 30%;
+            right: -150px;
+        }
+        .section:hover::after {
+            transform: scale(1.5) rotate(30deg);
+        }
+
+        /* 页脚（完全一致） */
+        .footer {
+            text-align: center;
+            color: #666;
+            padding: 3rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 1;
+            background-color: var(--white);
+            margin-top: 2rem;
+        }
+        .footer p {
+            max-width: 100%;
+            font-size: 1rem;
+        }
+
+        /* 滚动条美化（完全一致） */
+        ::-webkit-scrollbar {width: 10px;}
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+        ::-webkit-scrollbar-thumb:hover {background: var(--secondary);}
+
+        /* 响应式调整（完全一致） */
+        @media (max-width: 1024px) {
+            .nav-middle {
+                min-width: 350px;
+            }
+            .desktop-menu {
+                gap: 1.5rem;
+            }
+        }
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+                top: 10px;
+            }
+            .nav-part {
+                width: 90%;
+                min-width: auto;
+                justify-content: center;
+            }
+            .desktop-menu {
+                margin-top: 0.5rem;
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+            .section {
+                padding: 4rem 0;
+            }
+            :root {
+                --radius: 14px;
+                --radius-sm: 8px;
+                --nav-height: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏（结构与五叶爬山虎页面一致，匹配碧桃主题） -->
+    <div class="nav-container">
+        <div class="nav-part nav-left glass">
+            <div class="nav-title">碧桃介绍</div>
+        </div>
+        
+        <div class="nav-part nav-middle glass">
+            <ul class="desktop-menu">
+                <li><a href="#intro">基础信息</a></li>
+                <li><a href="#self-intro">我的自述</a></li>
+                <li><a href="#professional">专业知识</a></li>
+                <li><a href="#campus-info">校园信息</a></li>
+            </ul>
+        </div>
+        
+        <div class="nav-part nav-right glass">
+            <div class="nav-credits">
+                初一1班 - 姜邵雨泽，冯伟航，闫博垚
+            </div>
+        </div>
+    </div>
+
+    <!-- 主视觉区域（结构一致，补充碧桃花语与核心特征，添加图片模块） -->
+    <section class="hero">
+        <div class="hero-content glass">
+            <h1>碧桃（<i>Amygdalus persica</i>）</h1>
+            <p class="family">蔷薇科 桃属</p>
+            <p class="flower-language">花语：浓情蜜意、热烈绽放、美好初恋</p>
+            <p>我是为“春日繁花”而生的碧桃，以9棵的数量生长在校园，用粉艳重瓣的花朵和椭圆状披针形的绿叶，在早春上演一场“不计得失的燃烧”，成为校园里最绚烂的春日符号。</p>
+        </div>
+        <!-- 补充植物图片模块（匹配其他页面格式） -->
+        <div class="plant-img">
+            <img src="\\192.168.104.101\公用文件\19班资料\图像\碧桃.jpg" alt="碧桃照片" />
+        </div>
+        <!-- 底部开始按钮（完全一致） -->
+        <button class="start-button" onclick="scrollToSection('intro')">
+            <span>↓</span>
+            <span>开始探索</span>
+        </button>
+    </section>
+
+    <!-- 基础信息部分（补充原页面缺失模块，结构一致） -->
+    <section class="section intro-section" id="intro">
+        <div class="container">
+            <h2 class="section-title">植物基础信息</h2>
+            <div class="self-intro glass">
+                <p>碧桃为蔷薇科桃属落叶小乔木，是桃的一个变种，原产于中国，现广泛栽培于华北、华东、华中及西北等地，是早春重要的观赏花木。树高可达3-5米，树皮暗红褐色，小枝绿色或红褐色，无毛；冬芽圆锥形，密被短柔毛。</p>
+                <p>其核心识别特征为花朵与叶片：叶互生，叶片椭圆状披针形，长7-15厘米，宽2-3.5厘米，先端渐尖，基部宽楔形，叶缘具细锯齿，表面深绿色，有光泽；花期3-4月，花先叶开放或花叶同放，花重瓣（部分品种单瓣），颜色有粉红色、深红色、白色等，直径3-4厘米，花瓣5-10片，花梗短；果期6-9月，果实近球形，直径5-7厘米，成熟时黄色或粉红色，果肉多汁，但观赏品种果实口感较差，主要以观花为主。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 自述部分（结构一致，保留原内容并优化表达） -->
+    <section class="section" id="self-intro">
+        <div class="container">
+            <h2 class="section-title">我的自述</h2>
+            <div class="self-intro glass">
+                <p>我是一树碧桃，作为挺拔的乔木，稳稳立在春日的转角。人们说我为绚烂而生，我欣然认同——我的生命，从不是为结出甜美的果，而是为了一场不计得失的燃烧。</p>
+                <p>当风还带着冬末的寒意，我的血液已在枝干里奔涌。我鼓足所有的勇气，让花苞冲破坚硬的表皮，一朵，两朵，直至千朵万朵，密密地缀满每一条手臂。我开得那样恣意，那样铺张，用尽全身力气，把红与粉渲染成一片令人屏息的云霞。绿叶？那些即将长出的叶片，会以单叶互生的姿态排布，每一片都是精致的椭圆状披针形，边缘还带着细密的锯齿，自有其清秀模样。但此刻的舞台，我只愿独享这份纯粹的、属于盛开的孤独。</p>
+                <p>有人称我为“爱情的俘虏”。是的，我甘愿。我自愿被春天俘获，心甘情愿地为这场短暂的盟约，献上我全部的色彩与芬芳。我深知，我代表了一种消逝之美——正因知晓凋零的必然，我的绽放才如此决绝，近乎悲壮。</p>
+                <p>所以，路过我的人们啊，不必为我的花瓣飘零而叹息。你们的人生，不也渴望着这样一场全情的投入么？不必时时权衡利弊，处处留有退路。若能为一刹那的极致的热爱，如我一般，毫无保留地燃烧自己，那么，即便此后长夜漫漫，那曾照亮过天际的火焰，也足以温暖余生的所有记忆。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 专业知识部分（补充原页面缺失模块，结构一致） -->
+    <section class="section knowledge-section" id="professional">
+        <div class="container">
+            <h2 class="section-title">专业植物学知识</h2>
+            <div class="professional-knowledge glass">
+                <div class="feature-grid">
+                    <div class="feature-item">
+                        <h3>生长适应性特征</h3>
+                        <p>典型的阳性树种，喜光性极强，充足光照下开花繁茂、花色艳丽，耐阴性差；耐寒性较强，可耐受-20℃短期低温，适合北方地区种植；对土壤要求不严，在中性、微酸性及微碱性土壤中均可生长，偏好肥沃、疏松、排水良好的沙壤土，忌积水，积水易导致根部腐烂；耐旱性中等，生长期需保持土壤湿润。</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>品种分类与栽培技术</h3>
+                        <p>常见品种有红花碧桃、白花碧桃、洒金碧桃、垂枝碧桃等，不同品种花色、枝型差异显著；主要通过嫁接繁殖，以山桃、毛桃为砧木，春季进行枝接或芽接，成活率高；栽培时需注意修剪，花后剪去残花和徒长枝，保持树形紧凑；每年秋季施一次有机肥，为来年开花储备养分，春季花期前可施一次磷钾肥，促进花芽分化。</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>生态与应用价值</h3>
+                        <p>是优良的早春观赏花木，可孤植、丛植或列植于公园、校园、庭院及道路两侧，春季繁花似锦，能显著提升景观观赏性；部分品种可盆栽观赏，用于装饰阳台、庭院；对空气中的二氧化硫有一定抗性，可作为轻度污染区域的绿化树种；花瓣可食用，可用于制作桃花粥、桃花糕等美食，也可入药，具有活血调经、消肿止痛的功效。</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>与榆叶梅的区别</h3>
+                        <p>碧桃叶片大（7-15厘米）、椭圆状披针形，花大（3-4厘米）、重瓣品种多、花梗短；榆叶梅叶片小（2-6厘米）、宽椭圆形，花小（2-3厘米）、多单瓣、常2-3朵簇生；此外，碧桃果实大（5-7厘米），榆叶梅果实小（1-1.5厘米），可通过叶片大小和花的形态快速区分。</p>
+                    </div>
+                </div>
+                <p style="text-indent: 0; margin-top: 2rem;">从植物生理学角度看，碧桃“先花后叶”的特性，能减少叶片对花朵授粉的遮挡，提高昆虫传粉效率；重瓣花虽不利于结果，但能通过增加花瓣数量提升观赏价值，是人工选育的结果；其短花梗可让花朵更紧密地附着在枝条上，减少风吹雨打造成的落花，这些都是碧桃适应观赏需求的生存策略。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 校园信息部分（补充原页面缺失的地图模块和细节，结构一致） -->
+    <section class="section info-section" id="campus-info">
+        <div class="container">
+            <h2 class="section-title">校园中的我</h2>
+            <div class="campus-info glass">
+                <p>在校园中的数量：9棵（成组或单株分布，形成“点面结合”的春日观赏景观，延长观赏路线）</p>
+                <p>在校园中的位置：[可补充具体位置，如校园南门绿地、教学楼前花坛、实验楼西侧、操场入口处等]，种植区域开阔，光照充足，无高大建筑物遮挡，符合碧桃“喜光”的生长特性，确保开花质量。</p>
+                <p>生长环境特点：种植区域土壤为园土混合腐叶土和河沙，疏松透气，排水性良好，通过地势垫高避免积水；周边搭配低矮地被植物（如草坪、二月兰），形成“上有花、下有绿”的景观层次，春季碧桃花开时，与地被花卉相互映衬，提升整体美观度。</p>
+                <p>养护情况：每年春季花后进行一次修剪，剪去残花和过密枝，保持树形通风透光；每年秋季施一次腐熟有机肥，为来年生长储备养分；冬季无需特殊防寒措施，可自然越冬；9棵碧桃生长状态均衡，每年花期均能正常开花，是校园早春最受欢迎的观赏植物之一。</p>
+                <!-- 补充地图模块（匹配其他页面格式） -->
+                <div class="map-img">
+                    <img src="\\192.168.104.101\公用文件\19班资料\地图\碧桃.jpg" alt="校园位置地图" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚（保留原作者“张雅雯”信息，保持格式一致） -->
+    <div class="footer">
+        <p>© 2025 北京市三帆中学 初一1班 张雅雯 植物介绍网页</p>
+    </div>
+
+    <!-- 交互脚本（完全复用五叶爬山虎页面代码） -->
+    <script>
+        // 滚动到指定区块
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({behavior: 'smooth'});
+        }
+
+        // 导航链接滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                scrollToSection(targetId);
+            });
+        });
+
+        // 滚动显示动画
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.section-title, .self-intro, .professional-knowledge, .campus-info');
+            const animationRange = 30;
+            const minSpacing = animationRange * 3;
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementPosition < windowHeight - minSpacing) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+
+        // 实现滚动反弹效果
+        function setupBounceEffect() {
+            let lastScrollTop = 0;
+            const bounceAmount = 15;
+            
+            window.addEventListener('scroll', function() {
+                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                const docHeight = document.body.scrollHeight - window.innerHeight;
+                
+                // 底部反弹逻辑
+                if (scrollTop >= docHeight - 10 && scrollTop > lastScrollTop) {
+                    window.scrollTo({
+                        top: docHeight - bounceAmount,
+                        behavior: 'smooth'
+                    });
+                }
+                
+                lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+                animateOnScroll();
+            });
+        }
+
+        // 初始加载时触发
+        window.addEventListener('load', function() {
+            animateOnScroll();
+            setupBounceEffect();
+        });
+
+        // 背景视差效果
+        document.querySelectorAll('.section').forEach(section => {
+            section.addEventListener('mousemove', function(e) {
+                const x = e.clientX / window.innerWidth;
+                const y = e.clientY / window.innerHeight;
+                
+                const decor = section.querySelector('::after');
+                if (decor) {
+                    decor.style.transform = `translateX(${x * 30}px) translateY(${y * 30}px)`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

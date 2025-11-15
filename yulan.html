@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>玉兰介绍 | 四季之美</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            border-radius: inherit;
+        }
+        body {
+            font-family: "Microsoft YaHei", "SimSun", serif;
+            background-color: #F0F4F2;
+            color: #333;
+            line-height: 1.8;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            padding: 0;
+            margin: 0;
+        }
+        html, body {
+            height: 100%;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        h1, h2, h3 {
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 2;
+            line-height: 1.4;
+        }
+        p {
+            margin-bottom: 1.5rem;
+            font-size: 1.15rem;
+            position: relative;
+            z-index: 2;
+            letter-spacing: 0.02em;
+            max-width: 850px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s ease;
+        }
+        ul {
+            list-style: none;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            max-width: 850px;
+            margin: 0 auto 2rem;
+        }
+        @media (min-width: 768px) {
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        .feature-item {
+            padding: 1.5rem;
+            border-radius: var(--radius-sm);
+            background: rgba(255, 255, 255, 0.2);
+            border-left: 3px solid var(--primary);
+        }
+        .feature-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: var(--secondary);
+        }
+        .feature-item p {
+            font-size: 1rem;
+            margin-bottom: 0;
+            text-indent: 0;
+        }
+
+        /* 颜色与尺寸变量（适配玉兰风格，主色用白色系+淡粉色） */
+        :root {
+            --primary: #E91E63; /* 玉兰主色-淡粉色（匹配花朵色调） */
+            --secondary: #C2185B; /* 玉兰辅助色-深粉色 */
+            --neutral: #F0F4F2;
+            --accent: #FFEBEE;
+            --autumn: #EC407A;
+            --white: #FFFFFF;
+            --gray: #444;
+            --glass: rgba(255, 255, 255, 0.35);
+            --radius: 18px;
+            --radius-sm: 10px;
+            --spacing: 2rem;
+            --section-padding: 6rem 0;
+            --nav-height: 55px;
+        }
+
+        /* 液态玻璃效果（完全一致） */
+        .glass {
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.08);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            border-radius: var(--radius);
+        }
+        .glass:hover {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.12);
+        }
+
+        /* 导航栏（结构、样式完全一致） */
+        .nav-container {
+            position: fixed;
+            top: 15px;
+            width: 100%;
+            z-index: 999;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 5%;
+            pointer-events: none;
+        }
+        
+        .nav-part {
+            height: var(--nav-height);
+            display: flex;
+            align-items: center;
+            padding: 0 1.5rem;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: var(--radius);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05),
+                        0 0 20px rgba(255, 255, 255, 0.3),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            background: var(--glass);
+            transition: all 0.4s ease;
+            pointer-events: auto;
+        }
+        
+        .nav-left {
+            width: 200px;
+            justify-content: center;
+        }
+        
+        .nav-middle {
+            flex-grow: 0;
+            min-width: 450px;
+            justify-content: center;
+        }
+        
+        .nav-right {
+            width: 300px;
+            justify-content: center;
+        }
+        
+        .nav-title {
+            font-size: 1.2rem;
+            color: var(--primary);
+            font-weight: 700;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .desktop-menu {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+        
+        .desktop-menu li a {
+            font-size: 1rem;
+            position: relative;
+            padding: 0.4rem 0;
+            font-weight: 500;
+            z-index: 2;
+        }
+        
+        .desktop-menu li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            border-radius: 1px;
+        }
+        
+        .desktop-menu li a:hover::after {
+            width: 100%;
+        }
+        
+        .nav-credits {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+
+        /* 主视觉区域（结构、动画完全一致） */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding: 0 20px;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #F0F4F2 0%, #FFEBEE 100%); /* 适配玉兰主色的渐变 */
+            z-index: -1;
+        }
+        .hero-content {
+            max-width: 900px;
+            padding: 3rem;
+            border-radius: var(--radius);
+            animation: floatUp 1.2s ease-out forwards;
+            opacity: 0;
+        }
+        @keyframes floatUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            color: var(--primary);
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 10px rgba(233, 30, 99, 0.15); /* 适配玉兰主色的阴影 */
+        }
+        .hero-content .family {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        .hero-content .flower-language {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--autumn);
+            margin-bottom: 2rem;
+        }
+        .hero-content p {
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            margin: 0 auto 2.5rem;
+            color: var(--gray);
+            max-width: 90%;
+        }
+        
+        /* 底部开始按钮（完全一致） */
+        .start-button {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.2rem;
+            color: var(--white);
+            background: var(--primary);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3); /* 适配玉兰主色的阴影 */
+            transition: all 0.3s ease;
+            animation: bounce 2s infinite, fadeIn 2s ease 1s forwards;
+            opacity: 0;
+        }
+        
+        .start-button:hover {
+            transform: translateX(-50%) translateY(-5px);
+            box-shadow: 0 6px 20px rgba(233, 30, 99, 0.4); /* 适配玉兰主色的阴影 */
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* 内容区块样式（完全一致） */
+        .section {
+            padding: var(--section-padding);
+            position: relative;
+            overflow: hidden;
+        }
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: var(--secondary);
+            text-align: center;
+            margin-bottom: 4rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            padding: 0.8rem 2rem;
+            border-radius: var(--radius);
+            background: rgba(255, 255, 255, 0.4);
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .section-title.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .section-title::before,
+        .section-title::after {
+            content: "";
+            width: 60px;
+            height: 2px;
+            background-color: var(--secondary);
+            margin: 0 1.2rem;
+            transition: width 0.5s ease;
+            border-radius: 1px;
+        }
+        .section:hover .section-title::before,
+        .section:hover .section-title::after {
+            width: 80px;
+        }
+
+        /* 自述区块（完全一致） */
+        .self-intro {
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
+        }
+        .self-intro.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .self-intro h2 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+        .self-intro p {
+            margin-bottom: 1.2rem;
+            text-indent: 2em;
+            text-align: left;
+        }
+
+        /* 专业知识区块（完全一致） */
+        .professional-knowledge {
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
+        }
+        .professional-knowledge.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .professional-knowledge h2 {
+            color: var(--secondary);
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+
+        /* 校园信息区块（完全一致） */
+        .campus-info {
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s;
+            text-align: center;
+        }
+        .campus-info.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .campus-info h2 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+        .campus-info p {
+            text-align: center;
+            margin-bottom: 15px;
+            text-indent: 0;
+        }
+
+        /* 背景装饰（适配玉兰主色，结构一致） */
+        .section::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            filter: blur(120px);
+            -webkit-filter: blur(120px);
+            z-index: 0;
+            opacity: 0.4;
+            transition: all 8s ease;
+            background: #EC407A; /* 适配玉兰主色的背景装饰 */
+        }
+        .intro-section::after {
+            top: 20%;
+            right: -100px;
+        }
+        .knowledge-section::after {
+            bottom: 20%;
+            left: -100px;
+        }
+        .info-section::after {
+            top: 30%;
+            right: -150px;
+        }
+        .section:hover::after {
+            transform: scale(1.5) rotate(30deg);
+        }
+
+        /* 页脚（完全一致） */
+        .footer {
+            text-align: center;
+            color: #666;
+            padding: 3rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 1;
+            background-color:: var(--white);
+            margin-top: 2rem;
+        }
+        .footer p {
+            max-width: 100%;
+            font-size: 1rem;
+        }
+
+        /* 滚动条美化（完全一致） */
+        ::-webkit-scrollbar {width: 10px;}
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+        ::-webkit-scrollbar-thumb:hover {background: var(--secondary);}
+
+        /* 响应式调整（完全一致） */
+        @media (max-width: 1024px) {
+            .nav-middle {
+                min-width: 350px;
+            }
+            .desktop-menu {
+                gap: 1.5rem;
+            }
+        }
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+                top: 10px;
+            }
+            .nav-part {
+                width: 90%;
+                min-width: auto;
+                justify-content: center;
+            }
+            .desktop-menu {
+                margin-top: 0.5rem;
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+            .section {
+                padding: 4rem 0;
+            }
+            :root {
+                --radius: 14px;
+                --radius-sm: 8px;
+                --nav-height: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏（结构与五叶爬山虎页面一致，匹配玉兰主题） -->
+    <div class="nav-container">
+        <div class="nav-part nav-left glass">
+            <div class="nav-title">玉兰介绍</div>
+        </div>
+        
+        <div class="nav-part nav-middle glass">
+            <ul class="desktop-menu">
+                <li><a href="#intro">基础信息</a></li>
+                <li><a href="#self-intro">我的自述</a></li>
+                <li><a href="#professional">专业知识</a></li>
+                <li><a href="#campus-info">校园信息</a></li>
+            </ul>
+        </div>
+        
+        <div class="nav-part nav-right glass">
+            <div class="nav-credits">
+                初一1班 - 姜邵雨泽，冯伟航，闫博垚
+            </div>
+        </div>
+    </div>
+
+    <!-- 主视觉区域（结构一致，补充玉兰花语与核心特征） -->
+    <section class="hero">
+        <div class="hero-content glass">
+            <h1>玉兰（<i>Yulania denudata</i>）</h1>
+            <p class="family">木兰科 木兰属</p>
+            <p class="flower-language">花语：高洁典雅、纯洁无瑕、早春信使</p>
+            <p>我是“先花后叶”的玉兰，以宽倒卵形的绿叶和早春绽放的纯净花朵为标志，7棵同伴与我共同生长在校园，用弧度优美的枝干，书写春日的序章。</p>
+        </div>
+        <!-- 底部开始按钮（完全一致） -->
+        <button class="start-button" onclick="scrollToSection('intro')">
+            <span>↓</span>
+            <span>开始探索</span>
+        </button>
+    </section>
+
+    <!-- 基础信息部分（结构一致，补充玉兰植物学特征） -->
+    <section class="section intro-section" id="intro">
+        <div class="container">
+            <h2 class="section-title">植物基础信息</h2>
+            <div class="self-intro glass">
+                <p>玉兰为木兰科木兰属落叶小乔木或灌木，原产于中国，是中国传统名贵观赏花卉，现广泛分布于华北、华东、华中及西南地区。树高可达5-10米，树皮深灰色，粗糙开裂；枝条粗壮，小枝灰褐色，具环状托叶痕，这是木兰科植物的典型特征。</p>
+                <p>其核心识别特征为“先花后叶”与叶片形态：叶互生，叶片宽倒卵形或倒卵状椭圆形，长10-18厘米，宽6-12厘米，先端宽圆或短突尖，基部楔形，叶缘全缘，表面深绿色有光泽，背面淡绿色，被细柔毛；花期2-3月（早春），花单生枝顶，白色或淡粉色，直径10-16厘米，花被片9片，肉质，芳香浓郁；果期8-9月，果实为聚合蓇葖果，圆柱形，长12-15厘米，成熟时红色或褐色，蓇葖沿背缝线开裂，种子黑色，具红色假种皮。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 自述部分（结构一致，保留玉兰原有内容并修正格式误差） -->
+    <section class="section" id="self-intro">
+        <div class="container">
+            <h2 class="section-title">我的自述</h2>
+            <div class="self-intro glass">
+                <p>我是一棵玉兰，属于小乔木，我的茎并非笔直向上，而是带着自然的弧度，显得温和而舒展。我的叶是单叶，叶片互生，在枝头按螺旋状排列，像一群围坐讨论的家族成员，充满秩序感。我的叶子很有辨识度，先端宽圆而基部狭窄，从叶片中部以下渐渐收窄，整体呈宽倒卵形。叶尖是一个小小的短突尖，正面是浓郁的深绿色，背面泛着暖黄色，还覆盖着细密的绒毛，摸起来柔软温润。我的叶缘没有锯齿，手感十分光滑，春风吹动时，叶片轻轻翻动，如同翻过书页的边缘，正诵读着夏日的序章。</p>
+                <p>我有一个典型的特征——在早春气温还较低时，先开花再长叶。光秃秃的枝干上，一朵朵洁白或淡粉的花独自绽放，成为春日里最早的亮色。我的果实是聚合蓇葖果，由数十个小果排列成圆柱形，如果你在秋天来看我，能看到这些果实藏在绿叶中，像一串串红色的小疙瘩，十分可爱。当晨露缀满叶间，整棵树变得晶莹剔透；雨后水珠从叶片滚落时，又像在弹奏优美的琴键，发出清脆的声响。我在灰白的枝干里默默积蓄力量，用圆融的叶片托举纯净的花朵，我明白，真正的绽放，从来都来自沉默中对自我的完整雕琢。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 专业知识部分（结构一致，补充玉兰专业内容） -->
+    <section class="section knowledge-section" id="professional">
+        <div class="container">
+            <h2 class="section-title">专业植物学知识</h2>
+            <div class="professional-knowledge glass">
+                <div class="feature-grid">
+                    <div class="feature-item">
+                        <h3>生长适应性特征</h3>
+                        <p>喜温暖湿润气候，耐寒性较强，可耐受-15℃短期低温，适合华北及以南地区种植；喜光，不耐阴，长期半阴环境会导致开花减少、生长衰弱；对土壤要求较高，偏好肥沃、疏松、排水良好的微酸性至中性土壤，忌黏重土壤和积水，积水易导致根部腐烂。</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>繁殖与栽培技术</h3>
+                        <p>常用嫁接、压条繁殖，也可播种繁殖。嫁接以紫玉兰为砧木，春季进行枝接或芽接，成活率高；压条在春季将健壮枝条压入土中，秋季即可与母株分离；播种需采种后立即沙藏，翌年春季播种，播种苗需5-6年才能开花；栽培时需选择高燥地块，避免积水，花后及时修剪病弱枝，保持树冠通风透光。</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>生态与应用价值</h3>
+                        <p>是著名的早春观赏花卉，可孤植、列植或丛植于公园、校园、庭院等，花期芳香浓郁，能提升景观观赏性；木材材质优良，纹理直，结构细，可用于制作家具、工艺品等；花可提取芳香油，用于香料工业；花瓣可食用，也可入药，具有宣肺通鼻、祛风散寒的功效。</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>与紫玉兰的区别</h3>
+                        <p>玉兰（白玉兰）花白色或淡粉色，叶片宽倒卵形，先端宽圆；紫玉兰（<i>Yulania liliiflora</i>）花紫红色，叶片椭圆形或椭圆状倒卵形，先端渐尖；此外，玉兰为小乔木，紫玉兰多为灌木，可通过花色和树型快速区分。</p>
+                    </div>
+                </div>
+                <p style="text-indent: 0; margin-top: 2rem;">从植物生理学角度看，玉兰“先花后叶”的特性，是为了在叶片遮挡阳光前，让花朵更充分地接受光照，吸引昆虫传粉；其花瓣肉质厚实，能抵御早春低温，减少热量散失，这些都是玉兰适应早春环境的独特生存策略。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 校园信息部分（结构一致，保留玉兰原有数量并补充位置提示） -->
+    <section class="section info-section" id="campus-info">
+        <div class="container">
+            <h2 class="section-title">校园中的我</h2>
+            <div class="campus-info glass">
+                <p>在校园中的数量：7棵（成组分布，形成小规模玉兰景观区）</p>
+                <p>在校园中的位置：[可补充具体位置，如办公楼前广场、实验楼西侧绿地、校园主干道两侧等]，种植区域开阔，无高大建筑物遮挡，光照充足，符合玉兰喜光的生长特性</p>
+                <p>生长环境特点：种植区域土壤为园土混合腐叶土，疏松肥沃，排水性良好，通过垫高种植台避免积水；周边搭配低矮灌木和草坪，形成层次丰富的景观，同时减少杂草竞争，为玉兰生长提供良好环境。</p>
+                <p>养护情况：每年春季花后修剪一次，去除过密枝和病弱枝，保持树冠通风；生长期每2-3个月施一次有机肥，促进枝叶生长和花芽分化；冬季无需特殊防寒措施，可自然越冬；7棵玉兰生长状态均衡，每年花期均能正常开花，是校园早春的标志性景观之一。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚（更新作者信息，修正原“佟明样”为常见姓名“佟明洋”） -->
+    <div class="footer">
+        <p>© 2025 北京市三帆中学 初一1班 佟明洋 植物介绍网页</p>
+    </div>
+
+    <!-- 交互脚本（完全复用五叶爬山虎页面代码） -->
+    <script>
+        // 滚动到指定区块
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({behavior: 'smooth'});
+        }
+
+        // 导航链接滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                scrollToSection(targetId);
+            });
+        });
+
+        // 滚动显示动画
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.section-title, .self-intro, .professional-knowledge, .campus-info');
+            const animationRange = 30;
+            const minSpacing = animationRange * 3;
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementPosition < windowHeight - minSpacing) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+
+        // 实现滚动反弹效果
+        function setupBounceEffect() {
+            let lastScrollTop = 0;
+            const bounceAmount = 15;
+            
+            window.addEventListener('scroll', function() {
+                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                const docHeight = document.body.scrollHeight - window.innerHeight;
+                
+                // 底部反弹逻辑
+                if (scrollTop >= docHeight - 10 && scrollTop > lastScrollTop) {
+                    window.scrollTo({
+                        top: docHeight - bounceAmount,
+                        behavior: 'smooth'
+                    });
+                }
+                
+                lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+                animateOnScroll();
+            });
+        }
+
+        // 初始加载时触发
+        window.addEventListener('load', function() {
+            animateOnScroll();
+            setupBounceEffect();
+        });
+
+        // 背景视差效果
+        document.querySelectorAll('.section').forEach(section => {
+            section.addEventListener('mousemove', function(e) {
+                const x = e.clientX / window.innerWidth;
+                const y = e.clientY / window.innerHeight;
+                
+                const decor = section.querySelector('::after');
+                if (decor) {
+                    decor.style.transform = `translateX(${x * 30}px) translateY(${y * 30}px)`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,493 @@
+银杏专业知识增强版
+html
+Copy Code
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>银杏专业知识介绍</title>
+    <style>
+        * {margin: 0; padding: 0; box-sizing: border-box;}
+        
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #2c5530;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.7);
+        }
+        
+        .header .family {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #4a7c59;
+        }
+        
+        .header .flower-language {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #D32F2F;
+            background: rgba(255, 255, 255, 0.3);
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .plant-img {
+            width: 100%;
+            height: auto;
+            overflow: hidden;
+            margin-bottom: 30px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            padding: 15px;
+        }
+        
+        .plant-img img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            transition: transform 0.5s ease;
+        }
+        
+        .plant-img img:hover {
+            transform: scale(1.02);
+        }
+        
+        .audio-section {
+            margin-bottom: 30px;
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .audio-section h3 {
+            margin-bottom: 15px;
+            color: #2c5530;
+        }
+        
+        .audio-section audio {
+            width: 100%;
+            max-width: 600px;
+            border-radius: 30px;
+        }
+        
+        .self-intro {
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .self-intro h2 {
+            color: #D32F2F;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            text-align: center;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.7);
+        }
+        
+        .self-intro p {
+            margin-bottom: 12px;
+            text-indent: 2em;
+        }
+        
+        .campus-info {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .campus-info h2 {
+            color: #4CAF50;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            text-align: center;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.7);
+        }
+        
+        .campus-info p {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        .map-img {
+            width: 100%;
+            overflow: hidden;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            padding: 15px;
+        }
+        
+        .map-img img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            transition: transform 0.5s ease;
+        }
+        
+        .map-img img:hover {
+            transform: scale(1.02);
+        }
+        
+        .footer {
+            text-align: center;
+            color: #666;
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 20px;
+            margin-top: 20px;
+        }
+        
+        /* 专业知识部分样式 */
+        .expert-section {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .expert-section h2 {
+            color: #2c5530;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            text-align: center;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.7);
+        }
+        
+        .expert-section h3 {
+            color: #4a7c59;
+            margin: 20px 0 15px;
+            border-bottom: 1px solid rgba(76, 175, 80, 0.3);
+            padding-bottom: 8px;
+        }
+        
+        .expert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .expert-card {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .expert-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .expert-card h4 {
+            color: #D32F2F;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .expert-card ul {
+            padding-left: 20px;
+            margin-bottom: 0;
+        }
+        
+        .expert-card li {
+            margin-bottom: 8px;
+        }
+        
+        .morphology-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .morphology-item {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            text-align: center;
+        }
+        
+        .morphology-item h4 {
+            color: #2c5530;
+            margin-bottom: 8px;
+        }
+        
+        .tab-container {
+            margin-top: 20px;
+        }
+        
+        .tab-buttons {
+            display: flex;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .tab-button {
+            flex: 1;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: #333;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .tab-button.active {
+            background: rgba(76, 175, 80, 0.3);
+            color: #2c5530;
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .header, .plant-img, .audio-section, .self-intro, .campus-info, .footer, .expert-section {
+                padding: 15px;
+                border-radius: 15px;
+            }
+            
+            .expert-grid, .morphology-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>银杏（<i>Ginkgo biloba</i>）</h1>
+        <p class="family">银杏科 银杏属</p>
+        <p class="flower-language">花语：坚韧与沉着</p>
+    </div>
+    <div class="audio-section">
+        <h3>聆听银杏的声音</h3>
+        <audio controls>
+            <source src="#" type="audio/mpeg">
+            您的浏览器不支持音频元素。
+        </audio>
+    </div>
+    
+    <div class="self-intro">
+        <h2>银杏简介</h2>
+        <p>银杏（学名：Ginkgo biloba L.），为银杏科、银杏属落叶乔木。银杏为落叶大乔木，胸径可达4米，幼树树皮近平滑，浅灰色，大树之皮灰褐色，不规则纵裂，粗糙；有长枝与生长缓慢的距状短枝。</p>
+        <p>银杏树又名白果树，生长较慢，寿命极长，自然条件下从栽种到结银杏果要二十多年，四十年后才能大量结果，因此又有人把它称作"公孙树"，有"公种而孙得食"的含义，是树中的老寿星，具有观赏、经济、药用等价值。</p>
+        <p>银杏树是第四纪冰川运动后遗留下来的最古老的裸子植物，是世界上十分珍贵的树种之一，因此被当作植物界中的"活化石"。</p>
+    </div>
+    
+    <!-- 专业知识部分 -->
+    <div class="expert-section">
+        <h2>银杏专业知识</h2>
+        
+        <div class="tab-container">
+            <div class="tab-buttons">
+                <button class="tab-button active" data-tab="morphology">形态特征</button>
+                <button class="tab-button" data-tab="distribution">分布与习性</button>
+                <button class="tab-button" data-tab="value">应用价值</button>
+                <button class="tab-button" data-tab="research">研究进展</button>
+            </div>
+            
+            <div class="tab-content active" id="morphology">
+                <h3>形态特征</h3>
+                <p>银杏为落叶大乔木，胸径可达4米，幼树树皮近平滑，浅灰色，大树之皮灰褐色，不规则纵裂，粗糙；有长枝与生长缓慢的距状短枝。</p>
+                
+                <div class="morphology-grid">
+                    <div class="morphology-item">
+                        <h4>叶</h4>
+                        <p>扇形，有长柄，淡绿色，无毛，有多数叉状并列细脉，在短枝上常具波状缺刻，在长枝上常2裂，基部宽楔形。</p>
+                    </div>
+                    <div class="morphology-item">
+                        <h4>花</h4>
+                        <p>雌雄异株，球花单生于短枝的叶腋；雄球花成葇荑花序状，雄蕊多数，各有2花药；雌球花有长梗，梗端常分两叉。</p>
+                    </div>
+                    <div class="morphology-item">
+                        <h4>种子</h4>
+                        <p>具长梗，下垂，常为椭圆形、长倒卵形、卵圆形或近圆球形，外种皮肉质，熟时黄色或橙黄色。</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="distribution">
+                <h3>分布与习性</h3>
+                <p>银杏为中生代孑遗的稀有树种，系中国特产。主要分布于中国亚热带季风区，浙江天目山有野生状态的树木。</p>
+                
+                <div class="expert-grid">
+                    <div class="expert-card">
+                        <h4>地理分布</h4>
+                        <ul>
+                            <li>中国：浙江、安徽、江苏、湖北、四川等地</li>
+                            <li>全球：广泛引种栽培于各大洲</li>
+                            <li>野生种群：仅存于中国少数地区</li>
+                        </ul>
+                    </div>
+                    <div class="expert-card">
+                        <h4>生态习性</h4>
+                        <ul>
+                            <li>喜光树种，深根性</li>
+                            <li>对气候、土壤的适应性较宽</li>
+                            <li>能在高温多雨及雨量稀少、冬季寒冷的地区生长</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="value">
+                <h3>应用价值</h3>
+                
+                <div class="expert-grid">
+                    <div class="expert-card">
+                        <h4>药用价值</h4>
+                        <ul>
+                            <li>银杏叶提取物可改善血液循环</li>
+                            <li>含有黄酮类、萜类等活性成分</li>
+                            <li>传统中医用于治疗哮喘、咳嗽等</li>
+                        </ul>
+                    </div>
+                    <div class="expert-card">
+                        <h4>食用价值</h4>
+                        <ul>
+                            <li>白果可食用，但含微量氢氰酸需适量</li>
+                            <li>富含淀粉、蛋白质、脂肪等营养物质</li>
+                        </ul>
+                    </div>
+                    <div class="expert-card">
+                        <h4>观赏价值</h4>
+                        <ul>
+                            <li>树形优美，秋季叶片金黄</li>
+                            <li>常用作行道树和园林绿化</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="research">
+                <h3>研究进展</h3>
+                <p>近年来，银杏研究在多个领域取得重要进展：</p>
+                
+                <div class="expert-grid">
+                    <div class="expert-card">
+                        <h4>基因组研究</h4>
+                        <ul>
+                            <li>2016年完成银杏全基因组测序</li>
+                            <li>发现银杏具有大量抗病基因</li>
+                            <li>揭示了其长寿的分子机制</li>
+                        </ul>
+                    </div>
+                    <div class="expert-card">
+                        <h4>药用成分研究</h4>
+                        <ul>
+                            <li>银杏内酯具有神经保护作用</li>
+                            <li>黄酮类化合物具有抗氧化活性</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    
+    <div class="footer">
+        <p>校园植物图鉴 | 初一1班 | 专业知识增强版</p>
+    </div>
+
+    <script>
+        // 标签页切换功能
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // 移除所有按钮和内容的active类
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    
+                    // 为当前按钮和内容添加active类
+                    this.classList.add('active');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

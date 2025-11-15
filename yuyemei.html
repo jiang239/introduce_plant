@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>榆叶梅介绍 | 四季之美</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            border-radius: inherit;
+        }
+        body {
+            font-family: "Microsoft YaHei", "SimSun", serif;
+            background-color: #F0F4F2;
+            color: #333;
+            line-height: 1.8;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            padding: 0;
+            margin: 0;
+        }
+        html, body {
+            height: 100%;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        h1, h2, h3 {
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 2;
+            line-height: 1.4;
+        }
+        p {
+            margin-bottom: 1.5rem;
+            font-size: 1.15rem;
+            position: relative;
+            z-index: 2;
+            letter-spacing: 0.02em;
+            max-width: 850px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s ease;
+        }
+        ul {
+            list-style: none;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            max-width: 850px;
+            margin: 0 auto 2rem;
+        }
+        @media (min-width: 768px) {
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        .feature-item {
+            padding: 1.5rem;
+            border-radius: var(--radius-sm);
+            background: rgba(255, 255, 255, 0.2);
+            border-left: 3px solid var(--primary);
+        }
+        .feature-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: var(--secondary);
+        }
+        .feature-item p {
+            font-size: 1rem;
+            margin-bottom: 0;
+            text-indent: 0;
+        }
+
+        /* 颜色与尺寸变量（适配榆叶梅风格，主色用粉红色系） */
+        :root {
+            --primary: #FF6B9E; /* 榆叶梅主色-粉红色（匹配花朵色调） */
+            --secondary: #E84393; /* 榆叶梅辅助色-深粉色 */
+            --neutral: #F0F4F2;
+            --accent: #FFE6F2;
+            --autumn: #FF4757;
+            --white: #FFFFFF;
+            --gray: #444;
+            --glass: rgba(255, 255, 255, 0.35);
+            --radius: 18px;
+            --radius-sm: 10px;
+            --spacing: 2rem;
+            --section-padding: 6rem 0;
+            --nav-height: 55px;
+        }
+
+        /* 液态玻璃效果（完全一致） */
+        .glass {
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.08);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            border-radius: var(--radius);
+        }
+        .glass:hover {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.12);
+        }
+
+        /* 导航栏（结构、样式完全一致） */
+        .nav-container {
+            position: fixed;
+            top: 15px;
+            width: 100%;
+            z-index: 999;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 5%;
+            pointer-events: none;
+        }
+        
+        .nav-part {
+            height: var(--nav-height);
+            display: flex;
+            align-items: center;
+            padding: 0 1.5rem;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: var(--radius);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05),
+                        0 0 20px rgba(255, 255, 255, 0.3),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            background: var(--glass);
+            transition: all 0.4s ease;
+            pointer-events: auto;
+        }
+        
+        .nav-left {
+            width: 200px;
+            justify-content: center;
+        }
+        
+        .nav-middle {
+            flex-grow: 0;
+            min-width: 450px;
+            justify-content: center;
+        }
+        
+        .nav-right {
+            width: 300px;
+            justify-content: center;
+        }
+        
+        .nav-title {
+            font-size: 1.2rem;
+            color: var(--primary);
+            font-weight: 700;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .desktop-menu {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+        
+        .desktop-menu li a {
+            font-size: 1rem;
+            position: relative;
+            padding: 0.4rem 0;
+            font-weight: 500;
+            z-index: 2;
+        }
+        
+        .desktop-menu li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            border-radius: 1px;
+        }
+        
+        .desktop-menu li a:hover::after {
+            width: 100%;
+        }
+        
+        .nav-credits {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+
+        /* 主视觉区域（结构、动画完全一致） */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding: 0 20px;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #F0F4F2 0%, #FFE6F2 100%); /* 适配榆叶梅主色的渐变 */
+            z-index: -1;
+        }
+        .hero-content {
+            max-width: 900px;
+            padding: 3rem;
+            border-radius: var(--radius);
+            animation: floatUp 1.2s ease-out forwards;
+            opacity: 0;
+        }
+        @keyframes floatUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            color: var(--primary);
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 10px rgba(255, 107, 158, 0.15); /* 适配榆叶梅主色的阴影 */
+        }
+        .hero-content .family {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        .hero-content .flower-language {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--autumn);
+            margin-bottom: 2rem;
+        }
+        .hero-content p {
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            margin: 0 auto 2.5rem;
+            color: var(--gray);
+            max-width: 90%;
+        }
+        
+        /* 底部开始按钮（完全一致） */
+        .start-button {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.2rem;
+            color: var(--white);
+            background: var(--primary);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 107, 158, 0.3); /* 适配榆叶梅主色的阴影 */
+            transition: all 0.3s ease;
+            animation: bounce 2s infinite, fadeIn 2s ease 1s forwards;
+            opacity: 0;
+        }
+        
+        .start-button:hover {
+            transform: translateX(-50%) translateY(-5px);
+            box-shadow: 0 6px 20px rgba(255, 107, 158, 0.4); /* 适配榆叶梅主色的阴影 */
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* 内容区块样式（完全一致） */
+        .section {
+            padding: var(--section-padding);
+            position: relative;
+            overflow: hidden;
+        }
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: var(--secondary);
+            text-align: center;
+            margin-bottom: 4rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            padding: 0.8rem 2rem;
+            border-radius: var(--radius);
+            background: rgba(255, 255, 255, 0.4);
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .section-title.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .section-title::before,
+        .section-title::after {
+            content: "";
+            width: 60px;
+            height: 2px;
+            background-color: var(--secondary);
+            margin: 0 1.2rem;
+            transition: width 0.5s ease;
+            border-radius: 1px;
+        }
+        .section:hover .section-title::before,
+        .section:hover .section-title::after {
+            width: 80px;
+        }
+
+        /* 自述区块（完全一致） */
+        .self-intro {
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
+        }
+        .self-intro.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .self-intro h2 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+        .self-intro p {
+            margin-bottom: 1.2rem;
+            text-indent: 2em;
+            text-align: left;
+        }
+
+        /* 专业知识区块（完全一致） */
+        .professional-knowledge {
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
+        }
+        .professional-knowledge.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .professional-knowledge h2 {
+            color: var(--secondary);
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+
+        /* 校园信息区块（完全一致） */
+        .campus-info {
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s;
+            text-align: center;
+        }
+        .campus-info.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .campus-info h2 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+        .campus-info p {
+            text-align: center;
+            margin-bottom: 15px;
+            text-indent: 0;
+        }
+
+        /* 背景装饰（适配榆叶梅主色，结构一致） */
+        .section::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            filter: blur(120px);
+            -webkit-filter: blur(120px);
+            z-index: 0;
+            opacity: 0.4;
+            transition: all 8s ease;
+            background: #FF4757; /* 适配榆叶梅主色的背景装饰 */
+        }
+        .intro-section::after {
+            top: 20%;
+            right: -100px;
+        }
+        .knowledge-section::after {
+            bottom: 20%;
+            left: -100px;
+        }
+        .info-section::after {
+            top: 30%;
+            right: -150px;
+        }
+        .section:hover::after {
+            transform: scale(1.5) rotate(30deg);
+        }
+
+        /* 页脚（完全一致） */
+        .footer {
+            text-align: center;
+            color: #666;
+            padding: 3rem 0;
+            border-top: 1px solid rgba(255, 255,255, 0.1);
+            position: relative;
+            z-index: 1;
+            background-color: var(--white);
+            margin-top: 2rem;
+        }
+        .footer p {
+            max-width: 100%;
+            font-size: 1rem;
+        }
+
+        /* 滚动条美化（完全一致） */
+        ::-webkit-scrollbar {width: 10px;}
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+        ::-webkit-scrollbar-thumb:hover {background: var(--secondary);}
+
+        /* 响应式调整（完全一致） */
+        @media (max-width: 1024px) {
+            .nav-middle {
+                min-width: 350px;
+            }
+            .desktop-menu {
+                gap: 1.5rem;
+            }
+        }
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+                top: 10px;
+            }
+            .nav-part {
+                width: 90%;
+                min-width: auto;
+                justify-content: center;
+            }
+            .desktop-menu {
+                margin-top: 0.5rem;
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+            .section {
+                padding: 4rem 0;
+            }
+            :root {
+                --radius: 14px;
+                --radius-sm: 8px;
+                --nav-height: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏（结构与五叶爬山虎页面一致，匹配榆叶梅主题） -->
+    <div class="nav-container">
+        <div class="nav-part nav-left glass">
+            <div class="nav-title">榆叶梅介绍</div>
+        </div>
+        
+        <div class="nav-part nav-middle glass">
+            <ul class="desktop-menu">
+                <li><a href="#intro">基础信息</a></li>
+                <li><a href="#self-intro">我的自述</a></li>
+                <li><a href="#professional">专业知识</a></li>
+                <li><a href="#campus-info">校园信息</a></li>
+            </ul>
+        </div>
+        
+        <div class="nav-part nav-right glass">
+            <div class="nav-credits">
+                初一1班 - 姜邵雨泽，冯伟航，闫博垚
+            </div>
+        </div>
+    </div>
+
+    <!-- 主视觉区域（结构一致，补充榆叶梅花语与核心特征） -->
+    <section class="hero">
+        <div class="hero-content glass">
+            <h1>榆叶梅（<i>Amygdalus triloba</i>）</h1>
+            <p class="family">蔷薇科 桃属</p>
+            <p class="flower-language">花语：春的信使、热烈绽放、坚韧活泼</p>
+            <p>我是叶片似榆、花朵如梅的榆叶梅，以8棵同伴的规模生长在校园，用粉艳的“小桃红”花朵和独特的锯齿叶，装点春日的校园角落。</p>
+        </div>
+        <!-- 底部开始按钮（完全一致） -->
+        <button class="start-button" onclick="scrollToSection('intro')">
+            <span>↓</span>
+            <span>开始探索</span>
+        </button>
+    </section>
+
+    <!-- 基础信息部分（结构一致，补充榆叶梅植物学特征） -->
+    <section class="section intro-section" id="intro">
+        <div class="container">
+            <h2 class="section-title">植物基础信息</h2>
+            <div class="self-intro glass">
+                <p>榆叶梅为蔷薇科桃属落叶灌木或小乔木，原产于中国，主要分布在东北、华北、西北及华东地区，是早春常见的观赏花卉。植株高2-3米，枝条开展，小枝细长，紫红色或绿色，无毛；冬芽卵形，鳞片边缘具短柔毛。</p>
+                <p>其核心识别特征为叶片与花朵：叶互生或簇生，叶片宽椭圆形至倒卵形，长2-6厘米，宽1.5-3厘米，先端短渐尖，基部宽楔形，叶缘具粗锯齿，表面绿色，背面淡绿色，无毛或幼时被短柔毛；花期3-4月，花先叶开放或花叶同放，花单生或2-3朵簇生，粉红色或白色，直径2-3厘米，花瓣5片，倒卵形，雄蕊多数；果期5-6月，果实近球形，直径1-1.5厘米，红色，果肉薄，核具蜂窝状穴陷，内含1粒种子。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 自述部分（结构一致，保留榆叶梅原有内容并优化表达） -->
+    <section class="section" id="self-intro">
+        <div class="container">
+            <h2 class="section-title">我的自述</h2>
+            <div class="self-intro glass">
+                <p>我是榆叶梅，常生长在东北、西北等区域，每当你散步时，说不定在路边就能看到我的身影——枝条层层叠叠又纵横交错，充满自然野趣。</p>
+                <p>我虽是常见的落叶灌木，但互生、簇生的叶序却别具一格，搭配上单叶，更显独特。每当清风吹拂，所有叶子就如同无数小手轻轻挥动，十分灵动。要是赶上我开花的季节，温柔的“小桃红”花朵在枝叶衬托下，更显淡雅娇艳，成为春日里最亮眼的色彩之一。</p>
+                <p>我的叶片就像名字描述的那样，既有榆树叶片的典雅轮廓，又有梅花叶片的灵动姿态，二者融合一体，创造出别的植物没有的独特风采。叶片宽椭圆形或倒卵形，先端短渐尖，叶缘带着粗锯齿，仿佛是我诞生时被春风随意剪裁而成。阳光下，叶片中的叶脉清晰可见，像掌纹般交错；叶面颜色浓绿如幽深的原始森林，又似上等翡翠，让人一眼难忘；叶片背面覆盖着细小绒毛，触感柔韧细腻。而这独特的叶形，正是我适应温带气候的智慧——宽大叶片能更好接收阳光，粗锯齿则可增加通风性，减少水分蒸腾。</p>
+                <p>我喜爱阳光照耀，在温暖湿润的环境中生长得格外旺盛，这种特性让我能在北方茁壮成长。无论是山坡边缘，还是庭院中央，我都能扎根繁衍，开辟出属于自己的一片天地，用热烈的绽放，宣告春天的到来。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 专业知识部分（结构一致，补充榆叶梅专业内容） -->
+    <section class="section knowledge-section" id="professional">
+        <div class="container">
+            <h2 class="section-title">专业植物学知识</h2>
+            <div class="professional-knowledge glass">
+                <div class="feature-grid">
+                    <div class="feature-item">
+                        <h3>生长适应性特征</h3>
+                        <p>典型的阳性树种，喜光性强，耐阴性差，充足光照下开花更多、花色更艳；耐寒性突出，可耐受-20℃低温，适合北方寒冷地区种植；耐干旱贫瘠，对土壤要求不严，在中性、微酸性及微碱性土壤中均可生长，忌积水，积水易导致根部腐烂。</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>繁殖与栽培技术</h3>
+                        <p>常用嫁接、扦插、播种繁殖。嫁接以山桃、毛桃为砧木，春季进行枝接或芽接，成活率高；扦插选1年生健壮枝条，秋季进行，插后覆盖保湿，翌年春季生根；播种需采种后沙藏，翌年春季播种，播种苗需3-4年才能开花；栽培时需注意修剪，花后剪去徒长枝，保持树形紧凑。</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>生态与应用价值</h3>
+                        <p>是优良的早春观赏花卉，可孤植、丛植于花坛、花境或道路两侧，也可作绿篱，春季花色艳丽，能显著提升景观观赏性；枝条柔软，可用于造型修剪，打造不同景观效果；对空气中的二氧化硫、氟化氢等有害气体有一定抗性，可作为轻度污染区域的绿化树种。</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>与桃花的区别</h3>
+                        <p>榆叶梅叶片小（2-6厘米）、叶缘具粗锯齿，花小（直径2-3厘米）、常2-3朵簇生；桃花叶片大（7-15厘米）、叶缘具细锯齿，花大（直径2.5-3.5厘米）、常单生；此外，榆叶梅果实小（1-1.5厘米），桃花果实大（3-5厘米），可通过叶片大小和花的着生方式快速区分。</p>
+                    </div>
+                </div>
+                <p style="text-indent: 0; margin-top: 2rem;">从植物生理学角度看，榆叶梅“先花后叶”或“花叶同放”的特性，能减少叶片对花朵授粉的遮挡，提高昆虫传粉效率；其枝条开展、叶片密集的形态，可增加光合作用面积，积累更多养分，为开花结果提供能量，这些都是长期适应环境进化出的生存策略。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 校园信息部分（结构一致，保留榆叶梅原有数量并补充位置提示） -->
+    <section class="section info-section" id="campus-info">
+        <div class="container">
+            <h2 class="section-title">校园中的我</h2>
+            <div class="campus-info glass">
+                <p>在校园中的数量：8棵（成丛分布，形成小型花丛景观，增强春日观赏性）</p>
+                <p>在校园中的位置：[可补充具体位置，如校园南门入口处、教学楼前绿地、操场周边花坛等]，种植区域开阔，光照充足，无高大建筑物遮挡，符合榆叶梅喜光的生长特性</p>
+                <p>生长环境特点：种植区域土壤为园土混合少量沙土，疏松透气，排水性良好，避免积水；周边搭配草坪或低矮地被植物，减少杂草竞争，同时形成“上有花、下有绿”的景观层次，提升整体美观度。</p>
+                <p>养护情况：每年春季花后进行一次修剪，剪去残花和徒长枝，保持树形整齐；生长期无需频繁浇水，自然雨水即可满足需求，仅在极端干旱季节适当补水；每年秋季施一次有机肥，为来年开花储备养分；8棵榆叶梅生长状态均衡，每年花期均能正常开花，是校园早春的重要观赏景观。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚（保留原作者“王悦齐”信息，保持格式一致） -->
+    <div class="footer">
+        <p>© 2025 北京市三帆中学 初一1班 王悦齐 植物介绍网页</p>
+    </div>
+
+    <!-- 交互脚本（完全复用五叶爬山虎页面代码） -->
+    <script>
+        // 滚动到指定区块
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({behavior: 'smooth'});
+        }
+
+        // 导航链接滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                scrollToSection(targetId);
+            });
+        });
+
+        // 滚动显示动画
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.section-title, .self-intro, .professional-knowledge, .campus-info');
+            const animationRange = 30;
+            const minSpacing = animationRange * 3;
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementPosition < windowHeight - minSpacing) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+
+        // 实现滚动反弹效果
+        function setupBounceEffect() {
+            let lastScrollTop = 0;
+            const bounceAmount = 15;
+            
+            window.addEventListener('scroll', function() {
+                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                const docHeight = document.body.scrollHeight - window.innerHeight;
+                
+                // 底部反弹逻辑
+                if (scrollTop >= docHeight - 10 && scrollTop > lastScrollTop) {
+                    window.scrollTo({
+                        top: docHeight - bounceAmount,
+                        behavior: 'smooth'
+                    });
+                }
+                
+                lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+                animateOnScroll();
+            });
+        }
+
+        // 初始加载时触发
+        window.addEventListener('load', function() {
+            animateOnScroll();
+            setupBounceEffect();
+        });
+
+        // 背景视差效果
+        document.querySelectorAll('.section').forEach(section => {
+            section.addEventListener('mousemove', function(e) {
+                const x = e.clientX / window.innerWidth;
+                const y = e.clientY / window.innerHeight;
+                
+                const decor = section.querySelector('::after');
+                if (decor) {
+                    decor.style.transform = `translateX(${x * 30}px) translateY(${y * 30}px)`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

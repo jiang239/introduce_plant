@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三帆校园植物档案 | 四季之美</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            border-radius: inherit;
+            font-family: "Microsoft YaHei", "SimSun", serif;
+        }
+        body {
+            background-color: #F8FAF6;
+            background-image: 
+                linear-gradient(rgba(248, 250, 246, 0.8), rgba(248, 250, 246, 0.8)),
+                url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%238db57f' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            color: #333;
+            line-height: 1.8;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            padding: 30px 20px;
+        }
+
+        /* 颜色与尺寸变量 */
+        :root {
+            --primary: #2D5D3B;
+            --secondary: #5A7D5E;
+            --accent: #8DB57F;
+            --light-accent: #D1DBBC;
+            --white: #FFFFFF;
+            --glass: rgba(255, 255, 255, 0.4);
+            --radius: 18px;
+            --radius-sm: 12px;
+            --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.08);
+            --hover-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.12);
+        }
+
+        /* 液态玻璃效果 */
+        .glass {
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: var(--shadow);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            border-radius: var(--radius);
+        }
+        .glass:hover {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        /* 聊天功能样式 - 新增 */
+        /* 聊天按钮：固定在顶部右侧 */
+        .chat-btn {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            box-shadow: var(--shadow);
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 1001;
+        }
+        .chat-btn:hover {
+            background: var(--secondary);
+            transform: scale(1.05);
+            box-shadow: var(--hover-shadow);
+        }
+        .chat-btn.active {
+            transform: rotate(45deg);
+        }
+
+        /* 聊天弹窗：默认隐藏，展开时全屏覆盖 */
+        .chat-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(248, 250, 246, 0.9);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: none;
+            padding: 20px;
+            overflow: hidden;
+        }
+        .chat-popup.active {
+            display: block;
+        }
+        .chat-iframe-container {
+            width: 100%;
+            height: 100%;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--hover-shadow);
+        }
+
+        /* 标题容器 */
+        .header-container {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            padding: 30px 20px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            background: var(--glass);
+        }
+
+        /* 大标题样式 */
+        .main-title {
+            color: var(--primary);
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+            padding: 0 30px;
+        }
+        .main-title::before,
+        .main-title::after {
+            content: "🌿";
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        .main-title::before {
+            left: 0;
+        }
+        .main-title::after {
+            right: 0;
+        }
+
+        /* 副标题样式 */
+        .sub-title {
+            color: var(--secondary);
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            font-weight: 400;
+            margin-bottom: 20px;
+            letter-spacing: 0.05em;
+        }
+
+        /* 装饰分隔线 */
+        .divider {
+            width: 120px;
+            height: 3px;
+            background-color: var(--accent);
+            margin: 0 auto 15px;
+            border-radius: 3px;
+        }
+
+        /* 植物导航容器 */
+        .plant-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 25px;
+            padding: 10px;
+        }
+
+        /* 植物名称块样式 */
+        .plant-item {
+            background: var(--glass);
+            border-radius: var(--radius-sm);
+            padding: 25px 15px;
+            text-align: center;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .plant-item::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        /* 鼠标悬停效果 */
+        .plant-item:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--hover-shadow);
+        }
+        .plant-item:hover::before {
+            transform: scaleX(1);
+        }
+
+        /* 植物名称文字样式 */
+        .plant-name {
+            color: var(--primary);
+            font-size: clamp(1rem, 2vw, 1.1rem);
+            font-weight: 600;
+            position: relative;
+            padding-left: 24px;
+            display: inline-block;
+        }
+        .plant-name::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-size: 24px;
+            line-height: 1;
+        }
+
+        /* 底部说明文字 */
+        .footer-note {
+            text-align: center;
+            color: var(--secondary);
+            margin-top: 60px;
+            font-size: 14px;
+            padding: 20px;
+            border-top: 1px dashed var(--light-accent);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            background: var(--glass);
+            border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+        }
+
+        /* 滚动条美化 */
+        ::-webkit-scrollbar {width: 10px;}
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+        ::-webkit-scrollbar-thumb:hover {background: var(--primary);}
+
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: clamp(1.5rem, 4vw, 2rem);
+            }
+            .plant-container {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+                gap: 15px;
+            }
+            .plant-name {
+                font-size: clamp(0.9rem, 2vw, 1rem);
+            }
+            .header-container {
+                padding: 20px 15px;
+            }
+            /* 移动端聊天按钮调整 */
+            .chat-btn {
+                width: 50px;
+                height: 50px;
+                top: 20px;
+                right: 20px;
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 新增：聊天按钮 -->
+    <button class="chat-btn glass" id="chatToggleBtn">💬</button>
+
+    <!-- 新增：聊天弹窗容器 -->
+    <div class="chat-popup" id="chatPopup">
+        <div class="chat-iframe-container">
+            <iframe
+                src="http://agent.jsaiot.com/chatbot/wn8r5FrPDfljpYP3"
+                frameborder="0"
+                allow="microphone"
+                style="width: 100%; height: 100%;"
+            ></iframe>
+        </div>
+    </div>
+
+    <!-- 页面标题区域 -->
+    <div class="header-container glass">
+        <h1 class="main-title">三帆校园植物档案</h1>
+        <div class="divider"></div>
+        <p class="sub-title">探索校园植物世界，了解身边的绿色生命</p>
+    </div>
+
+     <!-- 植物导航容器 -->
+    <div class="plant-container">
+        <!-- 1-10号植物：跳转同目录HTML文件 -->
+        <div class="plant-item glass" onclick="window.location.href='xuanlingshu.html'">
+            <div class="plant-name">1. 悬铃木</div>
+        </div>
+        <div class="plant-item glass" onclick="window.location.href='maopaotong.html'">
+            <div class="plant-name">2. 毛泡桐</div>
+        </div>
+        <div class="plant-item glass" onclick="window.location.href='wuyepashanhu.html'">
+            <div class="plant-name">3. 五叶爬山虎</div>
+        </div>
+        <div class="plant-item glass" onclick="window.location.href='pashanhu.html'">
+            <div class="plant-name">4. 爬山虎</div>
+        </div>
+        <div class="plant-item glass" onclick="window.location.href='guohuai.html'">
+            <div class="plant-name">5. 国槐</div>
+        </div>
+        <div class="plant-item glass" onclick="window.location.href='longzhuahuai.html'">
+            <div class="plant-name">6. 龙爪槐</div>
+        </div>
+        <div class="plant-item glass" onclick="window.location.href='yinxing.html'">
+            <div class="plant-name">7. 银杏</div>
+        </div>
+        <div class="plant-item glass" onclick="window.location.href='ziyeli.html'">
+            <div class="plant-name">8. 紫叶李</div>
+        </div>
+        <div class="plant-item glass" onclick="window.location.href='jizhuaqi.html'">
+            <div class="plant-name">9. 鸡爪槭（红枫）</div>
+        </div>
+        <div class="plant-item glass" onclick="window.location.href='yuanbaofeng.html'">
+            <div class="plant-name">10. 元宝枫</div>
+        </div>
+
+        <!-- 11-20号植物：跳转同目录HTML文件 -->
+        <div class="plant-item glass" onclick="window.location.href='xifuhaitang.html'">
+            <div class="plant-name">11. 西府海棠</div>
+        </div>
+        <div class="plant-item glass" onclick="window.location.href='ribenwanying.html'">
+            <div class="plant-name">12. 日本晚樱</div>
+        </div>
+        <div class="plant-item glass" onclick="window.location.href='yulan.html'">
+            <div class="plant-name">13. 玉兰</div>
+        </div>
+        <div class="plant-item glass" onclick="window.location.href='huangcimei.html'">
+            <div class="plant-name">14. 黄刺玫</div>
+        </div>
+        <div class="plant-item glass" onclick="window.location.href='lamei.html'">
+            <div class="plant-name">15. 蜡梅</div>
+        </div>
+        <div class="plant-item glass" onclick="window.location.href='yuyemei.html'">
+            <div class="plant-name">16. 榆叶梅</div>
+        </div>
+        <div class="plant-item glass" onclick="window.location.href='zhenzhumei.html'">
+            <div class="plant-name">17. 珍珠梅</div>
+        </div>
+        <div class="plant-item glass" onclick="window.location.href='mujin.html'">
+            <div class="plant-name">18. 木槿</div>
+        </div>
+        <div class="plant-item glass" onclick="window.location.href='dingxiang.html'">
+            <div class="plant-name">19. 丁香</div>
+        </div>
+        <div class="plant-item glass" onclick="window.location.href='yousong.html'">
+            <div class="plant-name">20. 油松</div>
+        </div>
+
+        <!-- 21-30号植物：跳转同目录HTML文件 -->
+        <div class="plant-item glass" onclick="window.location.href='yuanbai.html'">
+            <div class="plant-name">21. 圆柏</div>
+        </div>
+        <div class="plant-item glass" onclick="window.location.href='nvzhen.html'">
+            <div class="plant-name">22. 女贞</div>
+        </div>
+        <div class="plant-item glass" onclick="window.location.href='dayehuangyang.html'">
+            <div class="plant-name">23. 大叶黄杨</div>
+        </div>
+        <div class="plant-item glass" onclick="window.location.href='xiaoyehuangyang.html'">
+            <div class="plant-name">24. 小叶黄杨</div>
+        </div>
+        <div class="plant-item glass" onclick="window.location.href='shanzhashu.html'">
+            <div class="plant-name">25. 山楂树</div>
+        </div>
+        <div class="plant-item glass" onclick="window.location.href='bitao.html'">
+            <div class="plant-name">26. 碧桃</div>
+        </div>
+        <div class="plant-item glass" onclick="window.location.href='lianqiao.html'">
+            <div class="plant-name">27. 连翘</div>
+        </div>
+        <div class="plant-item glass" onclick="window.location.href='yingchun.html'">
+            <div class="plant-name">28. 迎春</div>
+        </div>
+        <div class="plant-item glass" onclick="window.location.href='hongruimu.html'">
+            <div class="plant-name">29. 红瑞木</div>
+        </div>
+        <div class="plant-item glass" onclick="window.location.href='ziteng.html'">
+            <div class="plant-name">30. 紫藤</div>
+        </div>
+
+        <!-- 31-41号植物：跳转同目录HTML文件 -->
+        <div class="plant-item glass" onclick="window.location.href='ziwei.html'">
+            <div class="plant-name">31. 紫薇</div>
+        </div>
+        <div class="plant-item glass" onclick="window.location.href='jinyinmu.html'">
+            <div class="plant-name">32. 金银木</div>
+        </div>
+        <div class="plant-item glass" onclick="window.location.href='yuanwei.html'">
+            <div class="plant-name">33. 鸢尾</div>
+        </div>
+        <div class="plant-item glass" onclick="window.location.href='yuzanhua.html'">
+            <div class="plant-name">34. 玉簪花</div>
+        </div>
+        <div class="plant-item glass" onclick="window.location.href='ditang.html'">
+            <div class="plant-name">35. 棣棠</div>
+        </div>
+        <div class="plant-item glass" onclick="window.location.href='jindai.html'">
+            <div class="plant-name">36. 锦带</div>
+        </div>
+        <div class="plant-item glass" onclick="window.location.href='xiuxianju.html'">
+            <div class="plant-name">37. 绣线菊</div>
+        </div>
+        <div class="plant-item glass" onclick="window.location.href='shebianju.html'">
+            <div class="plant-name">38. 蛇鞭菊</div>
+        </div>
+        <div class="plant-item glass" onclick="window.location.href='yueji.html'">
+            <div class="plant-name">39. 月季</div>
+        </div>
+        <div class="plant-item glass" onclick="window.location.href='mudan.html'">
+            <div class="plant-name">40. 牡丹</div>
+        </div>
+        <div class="plant-item glass" onclick="window.location.href='zaoyuanzhu.html'">
+            <div class="plant-name">41. 早园竹</div>
+        </div>
+    </div>
+
+    <!-- 底部说明 -->
+    <div class="footer-note">
+        三帆校园植物档案V1.1.2025.10.29 | 😊错误反馈方式😊线下：初一1班，线上：Gitee版本请通过Gitee平台反馈 | 共收录41种校园植物 | Gitee版本
+    </div>
+
+    <script>
+        // 添加点击反馈效果
+        document.querySelectorAll('.plant-item').forEach(item => {
+            // 鼠标按下效果
+            item.addEventListener('mousedown', function() {
+                this.style.transform = 'translateY(-3px)';
+                this.style.boxShadow = '0 6px 12px rgba(0, 0, 0, 0.08)';
+            });
+            
+            // 鼠标释放效果
+            item.addEventListener('mouseup', function() {
+                this.style.transform = 'translateY(-6px)';
+                this.style.boxShadow = '0 12px 20px rgba(0, 0, 0, 0.1)';
+            });
+            
+            // 鼠标离开效果
+            item.addEventListener('mouseleave', function() {
+                if (!this.matches(':active')) {
+                    this.style.transform = '';
+                    this.style.boxShadow = '';
+                }
+            });
+        });
+
+        // 滚动显示动画
+        function animateOnScroll() {
+            const items = document.querySelectorAll('.plant-item');
+            items.forEach((item, index) => {
+                const position = item.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                // 分批延迟显示，增强视觉层次感
+                if (position < windowHeight - 50) {
+                    setTimeout(() => {
+                        item.style.opacity = '1';
+                        item.style.transform = 'translateY(0)';
+                    }, index * 50);
+                }
+            });
+        }
+
+        // 初始化植物项样式
+        document.querySelectorAll('.plant-item').forEach(item => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(20px)';
+            item.style.transition = 'opacity 0.5s ease, transform 0.5s ease, box-shadow 0.5s ease';
+        });
+
+        // 页面加载和滚动时触发动画
+        window.addEventListener('load', animateOnScroll);
+        window.addEventListener('scroll', animateOnScroll);
+
+        // 新增：聊天弹窗切换逻辑
+        const chatToggleBtn = document.getElementById('chatToggleBtn');
+        const chatPopup = document.getElementById('chatPopup');
+
+        chatToggleBtn.addEventListener('click', function() {
+            // 切换弹窗显示/隐藏
+            chatPopup.classList.toggle('active');
+            // 切换按钮旋转效果
+            chatToggleBtn.classList.toggle('active');
+            // 切换按钮图标（聊天图标/关闭图标）
+            chatToggleBtn.textContent = chatPopup.classList.contains('active') ? '✕' : '💬';
+        });
+
+        // 可选：点击弹窗外部关闭（增强交互体验）
+        chatPopup.addEventListener('click', function(e) {
+            if (e.target === chatPopup) {
+                chatPopup.classList.remove('active');
+                chatToggleBtn.classList.remove('active');
+                chatToggleBtn.textContent = '💬';
+            }
+        });
+    </script>
+</body>
+</html>

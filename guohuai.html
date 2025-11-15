@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>国槐介绍 | 四季之美</title>
+  <style>
+    /* 全局基础样式 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      border-radius: inherit;
+    }
+    body {
+      font-family: "Microsoft YaHei", "SimSun", serif;
+      background-color: #F5F5F0;
+      color: #333;
+      line-height: 1.8;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      border-radius: 0;
+      padding: 0;
+      margin: 0;
+    }
+    html, body {
+      height: 100%;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+      border-radius: 0;
+    }
+    h1, h2, h3 {
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 2;
+      line-height: 1.4;
+    }
+    p {
+      margin-bottom: 1.5rem;
+      font-size: 1.15rem;
+      position: relative;
+      z-index: 2;
+      letter-spacing: 0.02em;
+      max-width: 850px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: color 0.3s ease;
+    }
+    ul {
+      list-style: none;
+    }
+
+    /* 颜色与尺寸变量 - 适配国槐深色系 */
+    :root {
+      --primary: #8D6E63;
+      --secondary: #5D4037;
+      --neutral: #F5F5F0;
+      --accent: #D7CCC8;
+      --white: #FFFFFF;
+      --gray: #444;
+      --glass-left-right: rgba(255, 255, 255, 0.35);
+      --glass-middle: rgba(255, 255, 255, 0.15);
+      --radius: 18px;
+      --radius-sm: 10px;
+      --spacing: 2rem;
+      --section-padding: 6rem 0;
+      --section-gap: 0;
+      --nav-height: 55px;
+    }
+
+    /* 液态玻璃效果 */
+    .glass {
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.08);
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      border-radius: var(--radius);
+    }
+    .glass:hover {
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.12);
+    }
+
+    /* 动态模糊容器 */
+    .blur-container {
+      overflow: hidden;
+      position: relative;
+      border-radius: 0;
+      margin-bottom: var(--section-gap);
+    }
+    .blur-bg {
+      position: absolute;
+      width: 120%;
+      height: 120%;
+      top: -10%;
+      left: -10%;
+      background-color: var(--accent);
+      background-size: cover;
+      background-position: center;
+      filter: blur(10px);
+      -webkit-filter: blur(10px);
+      z-index: 0;
+      transition: transform 8s ease-in-out, filter 3s ease;
+      border-radius: 0;
+    }
+    .blur-container:hover .blur-bg {
+      transform: scale(1.1) rotate(2deg);
+      filter: blur(8px) brightness(1.05);
+      -webkit-filter: blur(8px) brightness(1.05);
+    }
+
+    /* 分体导航栏 - 带强反射效果 */
+    .nav-container {
+      position: fixed;
+      top: 15px;
+      width: 100%;
+      z-index: 999;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 5%;
+      pointer-events: none;
+    }
+    
+    .nav-part {
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      padding: 0 1.5rem;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: var(--radius);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05),
+                  0 0 20px rgba(255, 255, 255, 0.3),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      transition: all 0.4s ease;
+      pointer-events: auto;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    /* 强反射效果 */
+    .nav-part::before,
+    .nav-part::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      border-radius: inherit;
+    }
+    
+    .nav-part::before {
+      background: linear-gradient(
+        120deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.25) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: translateX(-100%) skewX(-20deg);
+      animation: reflectMove 6s infinite linear;
+    }
+    
+    .nav-part::after {
+      background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.15) 0%,
+        rgba(255, 255, 255, 0.05) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+    }
+    
+    @keyframes reflectMove {
+      0% { transform: translateX(-100%) skewX(-20deg); }
+      100% { transform: translateX(100%) skewX(-20deg); }
+    }
+    
+    .nav-left {
+      width: 200px;
+      justify-content: center;
+      background: var(--glass-left-right);
+    }
+    
+    .nav-middle {
+      flex-grow: 0;
+      min-width: 450px;
+      justify-content: center;
+      background: var(--glass-middle);
+    }
+    
+    .nav-right {
+      width: 250px;
+      justify-content: center;
+      background: var(--glass-left-right);
+    }
+    
+    .nav-title {
+      font-size: 1.2rem;
+      color: var(--primary);
+      font-weight: 700;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .desktop-menu {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+    }
+    
+    .desktop-menu li a {
+      font-size: 1rem;
+      position: relative;
+      padding: 0.4rem 0;
+      font-weight: 500;
+      z-index: 2;
+    }
+    
+    .desktop-menu li a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      border-radius: 1px;
+    }
+    
+    .desktop-menu li a:hover::after {
+      width: 100%;
+    }
+    
+    .nav-credits {
+      font-size: 0.9rem;
+      color: var(--secondary);
+      font-weight: 500;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    /* 主视觉区域 */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      border-radius: 0;
+      margin-bottom: var(--section-gap);
+      padding-top: 0;
+      margin-top: 0;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #EFEBE9 0%, #D7CCC8 100%);
+      z-index: -1;
+      border-radius: 0;
+    }
+    .hero-content {
+      max-width: 900px;
+      padding: 3rem;
+      border-radius: var(--radius);
+      animation: floatUp 1.2s ease-out forwards;
+      opacity: 0;
+    }
+    @keyframes floatUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .hero-content h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      color: var(--primary);
+      margin-bottom: 2rem;
+      text-shadow: 0 2px 10px rgba(141, 110, 99, 0.15);
+    }
+    .hero-content .family {
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+      color: var(--secondary);
+    }
+    .hero-content p {
+      font-size: clamp(1.2rem, 3vw, 1.5rem);
+      margin: 0 auto 2.5rem;
+      color: var(--gray);
+      max-width: 90%;
+    }
+    
+    /* 底部开始按钮 */
+    .start-button {
+      position: absolute;
+      bottom: 50px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.2rem;
+      color: var(--white);
+      background: var(--primary);
+      border: none;
+      padding: 12px 30px;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(141, 110, 99, 0.3);
+      transition: all 0.3s ease;
+      animation: bounce 2s infinite, fadeIn 2s ease 1s forwards;
+      opacity: 0;
+    }
+    
+    .start-button:hover {
+      transform: translateX(-50%) translateY(-5px);
+      box-shadow: 0 6px 20px rgba(141, 110, 99, 0.4);
+    }
+    
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+      40% { transform: translateX(-50%) translateY(-10px); }
+      60% { transform: translateX(-50%) translateY(-5px); }
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* 内容区块样式 */
+    .section {
+      padding: var(--section-padding);
+      position: relative;
+      overflow: hidden;
+      border-radius: 0;
+      margin-bottom: var(--section-gap);
+      margin-top: 0;
+      padding-top: 6rem;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      color: var(--secondary);
+      text-align: center;
+      margin-bottom: 4rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      padding: 0.8rem 2rem;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.4);
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .section-title.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .section-title::before,
+    .section-title::after {
+      content: "";
+      width: 60px;
+      height: 2px;
+      background-color: var(--secondary);
+      margin: 0 1.2rem;
+      transition: width 0.5s ease;
+      border-radius: 1px;
+    }
+    .section:hover .section-title::before,
+    .section:hover .section-title::after {
+      width: 80px;
+    }
+
+    /* 音频区块 */
+    .audio-card {
+      padding: 2.5rem;
+      border-radius: var(--radius);
+      max-width: 850px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+    .audio-card audio {
+      width: 100%;
+      max-width: 600px;
+      margin-top: 1rem;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    /* 文本内容区块 */
+    .text-card {
+      padding: 2.5rem;
+      border-radius: var(--radius);
+      max-width: 850px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .text-card p {
+      text-indent: 2em;
+      text-align: left;
+      margin-bottom: 1.2rem;
+    }
+
+    /* 校园信息区块 */
+    .campus-card {
+      padding: 2.5rem;
+      border-radius: var(--radius);
+      max-width: 850px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+    .campus-card p {
+      text-align: center;
+      margin-bottom: 1rem;
+      text-indent: 0;
+    }
+
+    /* 季节背景与装饰 */
+    .intro {background: linear-gradient(135deg, #EFEBE9 0%, #D7CCC8 100%);}
+    .audio-section {background: linear-gradient(135deg, #C8E6C9 0%, #A5D6A7 100%);}
+    .self-intro {background: linear-gradient(135deg, #FFF8E1 0%, #FFE082 100%);}
+    .campus-info-section {background: linear-gradient(135deg, #E0F7FA 0%, #B2EBF2 100%);}
+    
+    .section::after {
+      content: '';
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      filter: blur(120px);
+      -webkit-filter: blur(120px);
+      z-index: 0;
+      opacity: 0.4;
+      transition: all 8s ease;
+    }
+    .intro::after {background: #A1887F; top: 20%; right: -100px;}
+    .audio-section::after {background: #66BB6A; top: 10%; left: -100px;}
+    .self-intro::after {background: #FFB74D; bottom: 20%; right: -150px;}
+    .campus-info-section::after {background: #4DB6AC; top: 20%; left: -100px;}
+    .section:hover::after {transform: scale(1.5) rotate(30deg);}
+
+    /* 滚动显示动画元素 */
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 页脚样式 */
+    .footer {
+      text-align: center;
+      color: #666;
+      padding: 3rem 0;
+      background-color: var(--white);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      position: relative;
+      z-index: 1;
+    }
+    .footer p {
+      max-width: 100%;
+      font-size: 1rem;
+    }
+
+    /* 滚动条美化 */
+    ::-webkit-scrollbar {width: 10px;}
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 5px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 5px;
+      transition: background 0.3s ease;
+    }
+    ::-webkit-scrollbar-thumb:hover {background: #6D4C41;}
+
+    /* 响应式调整 */
+    @media (max-width: 1024px) {
+      .nav-middle {
+        min-width: 350px;
+      }
+      .desktop-menu {
+        gap: 1.5rem;
+      }
+      .nav-title {
+        font-size: 1.1rem;
+      }
+      .nav-credits {
+        font-size: 0.85rem;
+      }
+    }
+    @media (max-width: 768px) {
+      .nav-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        top: 10px;
+      }
+      .nav-part {
+        width: 90%;
+        min-width: auto;
+        background: var(--glass-left-right);
+      }
+      .desktop-menu {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .desktop-menu li {
+        margin: 0.3rem;
+      }
+      .section {
+        padding: 4rem 0;
+      }
+      :root {
+        --radius: 14px;
+        --radius-sm: 8px;
+        --spacing: 1.5rem;
+        --nav-height: 50px;
+      }
+      .hero-content p {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 分体导航栏 - 带强反射效果 -->
+  <div class="nav-container">
+    <div class="nav-part nav-left glass">
+      <div class="nav-title">国槐介绍</div>
+    </div>
+    
+    <div class="nav-part nav-middle glass">
+      <ul class="desktop-menu">
+        <li><a href="#intro">简介</a></li>
+        <li><a href="#audio">朗诵音频</a></li>
+        <li><a href="#self-intro">我的自述</a></li>
+        <li><a href="#campus-info">校园信息</a></li>
+      </ul>
+    </div>
+    
+    <div class="nav-part nav-right glass">
+      <div class="nav-credits">
+         初一1班 - 姜邵雨泽，冯伟航，闫博垚
+         <a href="../index3.html" style="margin-left: 1rem; color: var(--primary); font-weight: 600;">← 主页</a>
+        </div>
+    </div>
+  </div>
+
+  <!-- 主视觉区域 -->
+  <section class="hero">
+    <div class="hero-content glass">
+      <h1>国槐（<i>Sophora Japonica</i>）</h1>
+      <p class="family">豆科 槐属</p>
+      <p>我是一棵国槐，伫立在校园里，年复一年，看着同学们成长，我的年轮也在一圈圈增加。让我带您了解我的故事。</p>
+    </div>
+    <!-- 底部开始按钮 -->
+    <button class="start-button" onclick="scrollToSection('intro')">
+      <span>↓</span>
+      <span>开始</span>
+    </button>
+  </section>
+
+  <!-- 简介部分 -->
+  <section class="section intro" id="intro">
+    <div class="container">
+      <h2 class="section-title animate-on-scroll">植物简介</h2>
+      <div class="text-card glass animate-on-scroll">
+        <p>国槐是豆科槐属的落叶乔木，原产于中国，是中国传统的优良绿化树种，已有数千年的栽培历史。树高可达25米，树皮灰褐色，具纵裂纹。</p>
+        <p>羽状复叶互生，小叶卵形至卵状披针形，全缘。夏季开白色蝶形花，圆锥花序顶生。荚果肉质，串珠状，成熟后不开裂，常悬挂树梢经冬不落。国槐具有很强的适应性，耐寒、耐旱、耐土壤贫瘠，是城市绿化的优良树种。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 音频部分 -->
+  <section class="section audio-section" id="audio">
+    <div class="container">
+      <h2 class="section-title animate-on-scroll">朗诵音频</h2>
+      <div class="audio-card glass animate-on-scroll">
+        <audio controls>
+          <source src="guohuai.mp3" type="audio/mpeg">
+          您的浏览器不支持音频播放。
+        </audio>
+      </div>
+    </div>
+  </section>
+
+  <!-- 我的自述部分 -->
+  <section class="section self-intro" id="self-intro">
+    <div class="container">
+      <h2 class="section-title animate-on-scroll">我的自述</h2>
+      <div class="text-card glass animate-on-scroll">
+        <p>我是一棵国槐，伫立在三帆的校园里，年复一年，看着同学们从稚嫩的面孔变为青春洋溢的脸庞，我的年轮也在一圈又一圈的生长。</p>
+        <p>我是高大的乔木，被几栋教学楼包围着，时而有阳光透过教学楼之间的缝隙照在我的头顶和肩膀上，晒得我浑身暖洋洋，时而有微风穿过教学楼之间吹在我的枝条和树叶上，我便开始低声吟唱。</p>
+        <p>我是羽状复叶，叶缘全缘，叶序是互生，卵状长圆形的叶片像拔河时同学们站位的样子一样，挨挨挤挤在一起，在烈日下为同学们撑起一片小小的树荫凉。我的树冠像金字塔形，每天俯视着同学们在我的身旁嬉笑打闹奔跑，听着教室里传来一阵阵朗朗读书声，这时风来了，我便用我小小的手掌使劲为同学们喝彩、鼓掌。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 校园信息部分 -->
+  <section class="section campus-info-section" id="campus-info">
+    <div class="container">
+      <h2 class="section-title animate-on-scroll">校园信息</h2>
+      <div class="campus-card glass animate-on-scroll">
+        <p>在校园中的数量：1棵</p>
+        <p>在校园中的位置：教学楼周边绿化带</p>
+        <p>生长环境：喜光，适应多种土壤类型，在校园中已生长多年，形成了浓密的树冠，是同学们课间休息时的天然遮阳处</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <p>© 2025 北京市三帆中学 初一1班 姜邵雨泽，冯伟航，闫博垚 植物介绍网页</p>
+  </footer>
+
+  <script>
+    // 滚动到指定区块
+    function scrollToSection(sectionId) {
+      document.getElementById(sectionId).scrollIntoView({behavior: 'smooth'});
+    }
+
+    // 导航链接滚动
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href').substring(1);
+        scrollToSection(targetId);
+      });
+    });
+
+    // 滚动显示动画
+    function animateOnScroll() {
+      const elements = document.querySelectorAll('.animate-on-scroll');
+      const animationRange = 30;
+      const minSpacing = animationRange * 3;
+      
+      elements.forEach(element => {
+        const elementPosition = element.getBoundingClientRect().top;
+        const windowHeight = window.innerHeight;
+        
+        if (elementPosition < windowHeight - minSpacing) {
+          element.classList.add('visible');
+        }
+      });
+    }
+
+    // 实现滚动反弹效果
+    function setupBounceEffect() {
+      let lastScrollTop = 0;
+      const bounceAmount = 15;
+      
+      window.addEventListener('scroll', function() {
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        const docHeight = document.body.scrollHeight - window.innerHeight;
+        
+        // 底部反弹逻辑
+        if (scrollTop >= docHeight - 10 && scrollTop > lastScrollTop) {
+          window.scrollTo({
+            top: docHeight - bounceAmount,
+            behavior: 'smooth'
+          });
+        }
+        
+        lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+        animateOnScroll();
+      });
+    }
+
+    // 初始加载时触发
+    window.addEventListener('load', function() {
+      animateOnScroll();
+      setupBounceEffect();
+    });
+
+    // 背景视差效果
+    document.querySelectorAll('.section').forEach(section => {
+      section.addEventListener('mousemove', function(e) {
+        const x = e.clientX / window.innerWidth;
+        const y = e.clientY / window.innerHeight;
+        
+        const decor = section.querySelector('::after');
+        if (decor) {
+          decor.style.transform = `translateX(${x * 30}px) translateY(${y * 30}px)`;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

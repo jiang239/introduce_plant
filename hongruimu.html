@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>红瑞木的自述 | 四季之美</title>
+  <style>
+    /* 全局基础样式 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      border-radius: inherit;
+    }
+    body {
+      font-family: "Microsoft YaHei", "SimSun", serif;
+      background-color: #F5F5F0;
+      color: #333;
+      line-height: 1.8;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      border-radius: 0;
+      padding: 0;
+      margin: 0;
+    }
+    html, body {
+      height: 100%;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+      border-radius: 0;
+    }
+    h1, h2, h3 {
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 2;
+      line-height: 1.4;
+    }
+    p {
+      margin-bottom: 1.5rem;
+      font-size: 1.15rem;
+      position: relative;
+      z-index: 2;
+      letter-spacing: 0.02em;
+      max-width: 850px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: color 0.3s ease;
+    }
+    ul {
+      list-style: none;
+    }
+
+    /* 颜色与尺寸变量 */
+    :root {
+      --primary: #C41E3A;
+      --secondary: #2A5F5B;
+      --neutral: #F5F5F0;
+      --accent: #FFD700;
+      --white: #FFFFFF;
+      --gray: #444;
+      --glass-left-right: rgba(255, 255, 255, 0.35);
+      --glass-middle: rgba(255, 255, 255, 0.15);
+      --radius: 18px;
+      --radius-sm: 10px;
+      --spacing: 2rem;
+      --section-padding: 6rem 0;
+      --section-gap: 0;
+      --nav-height: 55px;
+    }
+
+    /* 液态玻璃效果 */
+    .glass {
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.08);
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      border-radius: var(--radius);
+    }
+    .glass:hover {
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.12);
+    }
+
+    /* 动态模糊容器 */
+    .blur-container {
+      overflow: hidden;
+      position: relative;
+      border-radius: 0;
+      margin-bottom: var(--section-gap);
+    }
+    .blur-bg {
+      position: absolute;
+      width: 120%;
+      height: 120%;
+      top: -10%;
+      left: -10%;
+      background-size: cover;
+      background-position: center;
+      filter: blur(10px);
+      -webkit-filter: blur(10px);
+      z-index: 0;
+      transition: transform 8s ease-in-out, filter 3s ease;
+      border-radius: 0;
+    }
+    .blur-container:hover .blur-bg {
+      transform: scale(1.1) rotate(2deg);
+      filter: blur(8px) brightness(1.05);
+      -webkit-filter: blur(8px) brightness(1.05);
+    }
+
+    /* 分体导航栏 - 带强反射效果 */
+    .nav-container {
+      position: fixed;
+      top: 15px;
+      width: 100%;
+      z-index: 999;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 5%;
+      pointer-events: none;
+    }
+    
+    .nav-part {
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      padding: 0 1.5rem;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: var(--radius);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05),
+                  0 0 20px rgba(255, 255, 255, 0.3),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      transition: all 0.4s ease;
+      pointer-events: auto;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    /* 强反射效果 */
+    .nav-part::before,
+    .nav-part::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      border-radius: inherit;
+    }
+    
+    .nav-part::before {
+      background: linear-gradient(
+        120deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.25) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: translateX(-100%) skewX(-20deg);
+      animation: reflectMove 6s infinite linear;
+    }
+    
+    .nav-part::after {
+      background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.15) 0%,
+        rgba(255, 255, 255, 0.05) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+    }
+    
+    @keyframes reflectMove {
+      0% { transform: translateX(-100%) skewX(-20deg); }
+      100% { transform: translateX(100%) skewX(-20deg); }
+    }
+    
+    .nav-left {
+      width: 200px;
+      justify-content: center;
+      background: var(--glass-left-right);
+    }
+    
+    .nav-middle {
+      flex-grow: 0;
+      min-width: 500px;
+      justify-content: center;
+      background: var(--glass-middle);
+    }
+    
+    .nav-right {
+      width: 250px;
+      justify-content: center;
+      background: var(--glass-left-right);
+    }
+    
+    .nav-title {
+      font-size: 1.2rem;
+      color: var(--primary);
+      font-weight: 700;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .desktop-menu {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+    
+    .desktop-menu li a {
+      font-size: 1rem;
+      position: relative;
+      padding: 0.4rem 0;
+      font-weight: 500;
+      z-index: 2;
+    }
+    
+    .desktop-menu li a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      border-radius: 1px;
+    }
+    
+    .desktop-menu li a:hover::after {
+      width: 100%;
+    }
+    
+    .nav-credits {
+      font-size: 0.9rem;
+      color: var(--secondary);
+      font-weight: 500;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    /* 主视觉区域 */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      border-radius: 0;
+      margin-bottom: var(--section-gap);
+      padding-top: 0;
+      margin-top: 0;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #f0fdf4 0%, #e6f7ee 100%);
+      z-index: -1;
+      border-radius: 0;
+    }
+    .hero-content {
+      max-width: 900px;
+      padding: 3rem;
+      border-radius: var(--radius);
+      animation: floatUp 1.2s ease-out forwards;
+      opacity: 0;
+    }
+    @keyframes floatUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .hero-content h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      color: var(--primary);
+      margin-bottom: 2rem;
+      text-shadow: 0 2px 10px rgba(196, 34, 58, 0.15);
+    }
+    .hero-content p {
+      font-size: clamp(1.2rem, 3vw, 1.5rem);
+      margin: 0 auto 2.5rem;
+      color: var(--gray);
+      max-width: 90%;
+    }
+    
+    /* 底部开始按钮 */
+    .start-button {
+      position: absolute;
+      bottom: 50px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.2rem;
+      color: var(--white);
+      background: var(--primary);
+      border: none;
+      padding: 12px 30px;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(196, 34, 58, 0.3);
+      transition: all 0.3s ease;
+      animation: bounce 2s infinite, fadeIn 2s ease 1s forwards;
+      opacity: 0;
+    }
+    
+    .start-button:hover {
+      transform: translateX(-50%) translateY(-5px);
+      box-shadow: 0 6px 20px rgba(196, 34, 58, 0.4);
+    }
+    
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+      40% { transform: translateX(-50%) translateY(-10px); }
+      60% { transform: translateX(-50%) translateY(-5px); }
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* 季节区块样式 */
+    .section {
+      padding: var(--section-padding);
+      position: relative;
+      overflow: hidden;
+      border-radius: 0;
+      margin-bottom: var(--section-gap);
+      margin-top: 0;
+      padding-top: 6rem;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      color: var(--secondary);
+      text-align: center;
+      margin-bottom: 4rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      padding: 0.8rem 2rem;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.4);
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .section-title.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .section-title::before,
+    .section-title::after {
+      content: "";
+      width: 60px;
+      height: 2px;
+      background-color: var(--secondary);
+      margin: 0 1.2rem;
+      transition: width 0.5s ease;
+      border-radius: 1px;
+    }
+    .section:hover .section-title::before,
+    .section:hover .section-title::after {
+      width: 80px;
+    }
+    .season-card {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
+      border-radius: 0;
+    }
+    .season-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (min-width: 768px) {
+      .season-card {
+        flex-direction: row;
+        align-items: center;
+      }
+      .season-img, .season-text {
+        width: 50%;
+      }
+    }
+    .season-img {
+      height: 400px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      margin-left: auto;
+      margin-right: auto;
+      max-width: 850px;
+    }
+    .season-img:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+    .season-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 7s ease;
+      border-radius: 0;
+    }
+    .season-img:hover img {
+      transform: scale(1.1);
+    }
+    .season-text {
+      padding: 2.5rem;
+      border-radius: var(--radius);
+      max-width: 850px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .season-text h3 {
+      font-size: 2rem;
+      color: var(--secondary);
+      margin-bottom: 1.8rem;
+      display: inline-block;
+      position: relative;
+      text-align: center;
+      width: 100%;
+    }
+    .season-text h3::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: -8px;
+      width: 60px;
+      height: 3px;
+      background: var(--secondary);
+      border-radius: 2px;
+      transition: width 0.5s ease;
+    }
+    .season-text:hover h3::after {
+      width: 100px;
+    }
+    .season-text p {
+      font-size: 1.2rem;
+      color: var(--gray);
+      line-height: 1.9;
+      transition: color 0.5s ease;
+      text-align: center;
+    }
+    .season-text:hover p {
+      color: #333;
+    }
+
+    /* 音频区块样式 */
+    .audio-section {
+      padding: 2rem;
+      border-radius: var(--radius);
+      max-width: 850px;
+      margin: 3rem auto 0;
+      text-align: center;
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .audio-section h3 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+    .audio-section audio {
+      width: 100%;
+      max-width: 600px;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+    }
+    .audio-section audio:hover {
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    /* 季节背景与装饰 */
+    .spring {background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);}
+    .summer {background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);}
+    .autumn {background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);}
+    .winter {background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);}
+    .intro, .features {background-color: var(--white);}
+    
+    .section::after {
+      content: '';
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      filter: blur(120px);
+      -webkit-filter: blur(120px);
+      z-index: 0;
+      opacity: 0.4;
+      transition: all 8s ease;
+    }
+    .spring::after {background: #86efac; top: 20%; right: -100px;}
+    .summer::after {background: #93c5fd; bottom: 10%; left: -150px;}
+    .autumn::after {background: #fcd34d; top: 10%; left: -100px;}
+    .winter::after {background: #bfdbfe; bottom: 20%; right: -150px;}
+    .intro::after {background: #f472b6; top: 30%; left: -100px;}
+    .section:hover::after {transform: scale(1.5) rotate(30deg);}
+
+    /* 特性与价值区块 */
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      margin-top: 2.5rem;
+      border-radius: 0;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    @media (min-width: 768px) {
+      .features-grid {grid-template-columns: repeat(2, 1fr);}
+    }
+    .feature-item {
+      padding: 2.5rem;
+      border-radius: var(--radius);
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    .feature-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .feature-item:hover {
+      transform: translateY(-10px) scale(1.02);
+    }
+    .feature-item h3 {
+      font-size: 1.8rem;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      justify-content: center;
+    }
+    .feature-item h3::before {
+      content: '•';
+      font-size: 2rem;
+      opacity: 0.7;
+    }
+    .feature-item p {
+      font-size: 1.2rem;
+      color: var(--gray);
+      text-align: center;
+    }
+    
+    /* 最后一个文本框 - 确保居中 */
+    .final-textbox {
+      margin-top: 2.5rem;
+      max-width: 850px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center; /* 文本内容居中 */
+      padding: 2rem 2.5rem; /* 适当内边距 */
+    }
+
+    /* 滚动条美化 */
+    ::-webkit-scrollbar {width: 10px;}
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 5px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 5px;
+      transition: background 0.3s ease;
+    }
+    ::-webkit-scrollbar-thumb:hover {background: #a91d32;}
+
+    /* 响应式调整 */
+    @media (max-width: 1024px) {
+      .nav-middle {
+        min-width: 400px;
+      }
+      .desktop-menu {
+        gap: 1.5rem;
+      }
+      .nav-title {
+        font-size: 1.1rem;
+      }
+      .nav-credits {
+        font-size: 0.85rem;
+      }
+    }
+    @media (max-width: 768px) {
+      .nav-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        top: 10px;
+      }
+      .nav-part {
+        width: 90%;
+        min-width: auto;
+        background: var(--glass-left-right);
+      }
+      .desktop-menu {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .desktop-menu li {
+        margin: 0.3rem;
+      }
+      .section {
+        padding: 4rem 0;
+      }
+      :root {
+        --radius: 14px;
+        --radius-sm: 8px;
+        --spacing: 1.5rem;
+        --nav-height: 50px;
+      }
+      .hero-content p {
+        max-width: 100%;
+      }
+      .season-text p, .feature-item p {
+        font-size: 1.1rem;
+      }
+      .final-textbox {
+        padding: 1.5rem;
+        width: 90%;
+      }
+      .audio-section {
+        padding: 1.5rem;
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 分体导航栏 - 带强反射效果 -->
+  <div class="nav-container">
+    <div class="nav-part nav-left glass">
+      <div class="nav-title">红瑞木的自述</div>
+    </div>
+    
+    <div class="nav-part nav-middle glass">
+      <ul class="desktop-menu">
+        <li><a href="#intro">简介</a></li>
+        <li><a href="#audio">朗诵音频</a></li>
+        <li><a href="#spring">春</a></li>
+        <li><a href="#summer">夏</a></li>
+        <li><a href="#autumn">秋</a></li>
+        <li><a href="#winter">冬</a></li>
+        <li><a href="#features">特性价值</a></li>
+      </ul>
+    </div>
+    
+    <div class="nav-part nav-right glass">
+      <div class="nav-credits">
+         初一1班 - 姜邵雨泽，冯伟航，闫博垚
+         <a href="../index3.html" style="margin-left: 1rem; color: var(--primary); font-weight: 600;">← 主页</a>
+        </div>
+    </div>
+  </div>
+
+  <!-- 主视觉区域 -->
+  <section class="hero">
+    <div class="hero-content glass">
+      <h1>红瑞木的自述</h1>
+      <p>在庭院的角落，我已默默伫立了许多年。作为山茱萸科的一员，我没有牡丹的华贵，却凭着一身独特的风骨，在四季轮回中书写着自己的故事。</p>
+    </div>
+    <!-- 底部开始按钮 -->
+    <button class="start-button" onclick="scrollToSection('intro')">
+      <span>↓</span>
+      <span>开始</span>
+    </button>
+  </section>
+
+  <!-- 简介部分 -->
+  <section class="section intro blur-container" id="intro">
+    <div class="blur-bg" style="background-image: url('1.webp');"></div>
+    <div class="container">
+      <h2 class="section-title animate-on-scroll">关于我</h2>
+      <div class="max-w-3xl mx-auto glass p-6 animate-on-scroll">
+        <p>我是红瑞木，山茱萸科落叶灌木。虽然没有牡丹的华贵，但我有着自己独特的风骨。我偏爱潮湿温暖的环境，却也练就了一身好筋骨——哪怕冬日零下十几度的严寒，哪怕土壤略显微薄，我都能顽强挺立。</p>
+        <p>不过若能扎根在肥沃的弱酸性土壤里，我便会回馈得更加慷慨：枝干长得更粗壮，颜色也愈发鲜亮。我不仅能装点庭院，还藏着不少实用价值，在自然中静静完成自己的使命。</p>
+      </div>
+
+      <!-- 音频播放区块 -->
+      <div class="audio-section glass animate-on-scroll" id="audio">
+        <h3>红瑞木朗诵音频</h3>
+        <audio controls>
+          <source src="hongruimu.mp3" type="audio/mpeg">
+          您的浏览器不支持音频播放，请更换浏览器后重试。
+       </audio>
+      </div>
+    </div>
+  </section>
+
+  <!-- 春季部分 -->
+  <section class="section spring" id="spring">
+    <div class="container">
+      <h2 class="section-title animate-on-scroll">春日絮语</h2>
+      <div class="season-card animate-on-scroll">
+        <div class="season-img">
+          <img src="1.webp" alt="红瑞木春日新叶">
+        </div>
+        <div class="season-text glass">
+          <h3>嫩芽与新叶</h3>
+          <p>春日里，我抽出嫩枝，裹着淡白色的柔毛，像穿了件毛茸茸的春衫。待春风渐暖，卵形的叶片便成对舒展，墨绿的叶面泛着光泽，背面却藏着层细密的白绒。</p>
+          <p>风一吹，叶片就轻轻晃动，似在低声絮语，和路过的蜜蜂、蝴蝶打招呼，慢慢开启一整年的生机。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 夏季部分 -->
+  <section class="section summer" id="summer">
+    <div class="container">
+      <h2 class="section-title animate-on-scroll">夏日热闹</h2>
+      <div class="season-card animate-on-scroll">
+        <div class="season-text glass">
+          <h3>满树小花</h3>
+          <p>六月的阳光里，我会捧出满树伞房状的小花。细碎的白色花瓣簇拥着淡黄色的花蕊，模样不算惊艳，却格外招蜜蜂喜欢。</p>
+          <p>蜜蜂嗡嗡地在花丛中穿梭，采集花蜜的同时也帮我传播花粉，那是我一年中最热闹的时光，满树都是生命的声响。</p>
+        </div>
+        <div class="season-img">
+          <img src="2.jpg" alt="红瑞木夏日花朵">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 秋季部分 -->
+  <section class="section autumn" id="autumn">
+    <div class="container">
+      <h2 class="section-title animate-on-scroll">秋日红装</h2>
+      <div class="season-card animate-on-scroll">
+        <div class="season-img">
+          <img src="3.jpg" alt="红瑞木秋日红叶">
+        </div>
+        <div class="season-text glass">
+          <h3>叶片的蜕变</h3>
+          <p>深秋时节，天气转凉，我的叶片率先换上红装。从边缘开始慢慢变红，最后整棵树都像燃起团团火焰，在日渐枯黄的庭院里格外显眼。</p>
+          <p>随着秋风渐紧，红色的叶片会一片片飘落，铺在根部的土壤上，化作养分，为来年的生长积蓄力量。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 冬季部分 -->
+  <section class="section winter" id="winter">
+    <div class="container">
+      <h2 class="section-title animate-on-scroll">冬日锋芒</h2>
+      <div class="season-card animate-on-scroll">
+        <div class="season-text glass">
+          <h3>枝干的骄傲</h3>
+          <p>待落叶尽后，我的枝干便彻底展露锋芒。褪去叶片的遮挡，鲜红如珊瑚的枝干在冬日的萧瑟中格外显眼，连白雪落在上面都成了绝配——红白相映，成了庭院里的一抹亮色。</p>
+          <p>这时总会有人驻足赞叹：“看这红瑞木，真是冬日里的点睛之笔！”听到这样的话，我便觉得整个冬天的坚守都有了意义。</p>
+        </div>
+        <div class="season-img">
+          <img src="4.jpg" alt="红瑞木冬日枝干">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 特性与价值部分 -->
+  <section class="section features" id="features">
+    <div class="container">
+      <h2 class="section-title animate-on-scroll">我的本领</h2>
+      <div class="features-grid">
+        <div class="feature-item glass animate-on-scroll">
+          <h3>药用价值</h3>
+          <p>我的枝干可以入药，具有清热解毒的功效，在传统用法中，能为人们的健康提供帮助。</p>
+        </div>
+        <div class="feature-item glass animate-on-scroll">
+          <h3>工业用途</h3>
+          <p>我的种子可以榨油，榨出的油脂可用于工业生产，在不同领域发挥实用价值。</p>
+        </div>
+        <div class="feature-item glass animate-on-scroll">
+          <h3>饲养饲料</h3>
+          <p>鲜嫩的枝条是牲畜喜爱的饲料，富含营养，能为牲畜的生长提供助力。</p>
+        </div>
+        <div class="feature-item glass animate-on-scroll">
+          <h3>景观价值</h3>
+          <p>四季有景的我，是庭院、公园的优质景观植物，用色彩装点四季，给世界留下一抹独特的红。</p>
+        </div>
+      </div>
+      <!-- 最后一个文本框 - 已优化居中显示 -->
+      <div class="final-textbox glass animate-on-scroll">
+        <p style="font-style: italic; color: var(--gray); font-size: 1.3rem; margin-bottom: 0;">但我最享受的，还是作为一株植物的本真——在阳光雨露中生长，静静陪伴每一个四季轮回。</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // 滚动到指定区块
+    function scrollToSection(sectionId) {
+      document.getElementById(sectionId).
+scrollIntoView({behavior: 'smooth'});
+    }
+
+    // 导航链接滚动
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href').substring(1);
+        scrollToSection(targetId);
+      });
+    });
+
+    // 滚动显示动画
+    function animateOnScroll() {
+      const elements = document.querySelectorAll('.animate-on-scroll');
+      const animationRange = 30;
+      const minSpacing = animationRange * 3;
+      
+      elements.forEach(element => {
+        const elementPosition = element.getBoundingClientRect().top;
+        const windowHeight = window.innerHeight;
+        
+        if (elementPosition < windowHeight - minSpacing) {
+          element.classList.add('visible');
+        }
+      });
+    }
+
+    // 实现滚动反弹效果
+    function setupBounceEffect() {
+      let lastScrollTop = 0;
+      const bounceAmount = 15;
+      
+      window.addEventListener('scroll', function() {
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        const docHeight = document.body.scrollHeight - window.innerHeight;
+        
+        // 底部反弹逻辑
+        if (scrollTop >= docHeight - 10 && scrollTop > lastScrollTop) {
+          window.scrollTo({
+            top: docHeight - bounceAmount,
+            behavior: 'smooth'
+          });
+        }
+        
+        lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+        animateOnScroll();
+      });
+    }
+
+    // 初始加载时触发
+    window.addEventListener('load', function() {
+      animateOnScroll();
+      setupBounceEffect();
+    });
+
+    // 背景视差效果
+    document.querySelectorAll('.section').forEach(section => {
+      section.addEventListener('mousemove', function(e) {
+        const x = e.clientX / window.innerWidth;
+        const y = e.clientY / window.innerHeight;
+        
+        const decor = section.querySelector('::after');
+        if (decor) {
+          decor.style.transform = `translateX(${x * 30}px) translateY(${y * 30}px)`;
+        }
+      });
+    });
+  </script>
+</body>
+</html>
